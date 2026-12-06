@@ -54,12 +54,12 @@ const RAIL_ROWS: { label: string; value: string; className: string }[] = [
  */
 export function Hero() {
   return (
-    <section className="flex min-h-[calc(100svh-7rem)] items-center py-14">
+    <section className="flex min-h-[calc(100svh-7rem-var(--announcement-height,0px))] items-center pt-[calc(7rem+var(--announcement-height,0px))] pb-14">
       <div className="mx-auto grid w-full max-w-6xl items-center gap-12 px-6 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14">
         {/* ── Left: dateline, headline, lede, CTAs ─────────────────────── */}
         <div>
           <MonoMeta className="block">
-            2026.10 — openzync v{latestRelease.version}
+            {latestRelease.date.slice(0, 7).replace("-", ".")} — openzync v{latestRelease.version}
           </MonoMeta>
           <h1 className="mt-5 font-display text-4xl font-medium leading-[1.08] text-text sm:text-5xl lg:text-6xl">
             Graph memory that

@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { X } from "lucide-react";
+import { latestRelease } from "@/content/releases";
 
 const STORAGE_KEY = "openzync-announcement-dismissed";
 const BAR_HEIGHT = 36;
@@ -20,7 +21,7 @@ export function AnnouncementBar() {
   useEffect(() => {
     setMounted(true);
     const stored = localStorage.getItem(STORAGE_KEY);
-    if (stored !== "true") {
+    if (stored !== latestRelease.version) {
       setDismissed(false);
     }
   }, []);
@@ -35,7 +36,7 @@ export function AnnouncementBar() {
 
   const handleDismiss = () => {
     setDismissed(true);
-    localStorage.setItem(STORAGE_KEY, "true");
+    localStorage.setItem(STORAGE_KEY, latestRelease.version);
   };
 
   // Don't render during SSR to avoid flash
@@ -44,7 +45,7 @@ export function AnnouncementBar() {
   return (
     <div className="fixed top-0 left-0 right-0 z-50 h-9 bg-surface-950 border-b border-line">
       <div className="relative mx-auto flex h-full max-w-7xl items-center justify-center gap-3 px-6">
-        <span className="font-mono text-[11px] text-dim">v1.0.0 — 2026-10-10</span>
+        <span className="font-mono text-[11px] text-dim">v{latestRelease.version} — {latestRelease.date}</span>
         <span aria-hidden="true" className="font-mono text-[11px] text-dim">
           ·
         </span>

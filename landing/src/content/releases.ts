@@ -12,10 +12,10 @@ export interface Release {
 }
 
 export const latestRelease: Release = {
-  version: "1.0.0rc4",
-  title: "OpenZync RC v1.0.0rc4",
-  date: "2026-10-04",
+  version: "1.1.0",
+  title: "OpenZync v1.1.0 — Simpler by Removal",
+  date: "2026-12-06",
   description:
-    "Three breaking changes: embeddings frozen to snowflake-arctic-embed-m-v1.5, a confirm-gated memory wipe, and a fail-closed PII redaction path behind the v1 cursor envelope. Requires SDK v1.0.0b6 and MCP v1.0.0b3 — both pending release. Plus session-scoped graph, FalkorDB ghost-node and enrichment-queue fixes.",
+    "Simpler by removal: the organization layer is removed — everything is re-scoped from org to user, platform and system config writes are gone (configuration now goes through PATCH /v1/me/config only), member invites are email-only and land pending until approved, the registration approval mode is removed, and the Postgres graph tables are dropped. Requires SDK v1.1.0, MCP v1.1.0, and dashboard v1.1.0 — bump all three alongside the server.",
   downloadUrl: "https://github.com/openzync/openzync-core",
 };
