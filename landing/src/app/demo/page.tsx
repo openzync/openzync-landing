@@ -7,7 +7,7 @@ import { MonoMeta } from "@openzync/design-system";
 export const metadata: Metadata = {
   title: "Demo",
   description:
-    "Watch OpenZync demo films — ingestion, supersession, the knowledge graph, search, and communities in action.",
+    "Watch OpenZync demo films — feature films across ingestion, enrichment, extraction, graph memory, and retrieval.",
   alternates: { canonical: "/demo" },
 };
 
@@ -31,8 +31,8 @@ export default function DemoPage() {
             See OpenZync in action
           </h1>
           <p className="mt-6 max-w-2xl text-lg text-muted">
-            Short films on ingestion, supersession, the graph, retrieval, and
-            communities — pick one and press play.
+            Feature films on ingestion, enrichment, extraction, graph memory,
+            and retrieval — pick one and press play.
           </p>
         </div>
       </section>

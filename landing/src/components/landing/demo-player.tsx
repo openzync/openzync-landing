@@ -4,6 +4,12 @@ import { useEffect, useRef, useState } from "react";
 import { cn, MonoMeta } from "@openzync/design-system";
 import { VIDEO_BASE_URL, demoVideos } from "@/content/demo-videos";
 
+/** "#<slug>" deep link → that video id; anything else → the featured default. */
+function resolveHashId(): string {
+  const slug = window.location.hash.replace(/^#/, "");
+  return demoVideos.some((video) => video.id === slug) ? slug : demoVideos[0].id;
+}
+
 /**
  * Demo showcase: one featured player (native controls, no autoplay on load)
  * plus a card grid for every film. Selecting a non-active card swaps the
@@ -29,11 +35,38 @@ export function DemoPlayer() {
     });
   }, [active.id]);
 
+  // Deep link on mount: load that film featured + paused (no play, no scroll).
+  // Initial state is always demoVideos[0], so compare against it directly.
+  useEffect(() => {
+    const id = resolveHashId();
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- mount-only sync from window.location.hash; initial state stays SSR-safe
+    if (id !== demoVideos[0].id) setActiveId(id);
+  }, []);
+
+  // Back/forward or manual hash edit: re-feature the hashed film, paused,
+  // and bring the player into view. Invalid/empty hash → featured default.
+  useEffect(() => {
+    const syncFromHash = () => {
+      const id = resolveHashId();
+      if (id === activeId) return;
+      setActiveId(id);
+      featuredRef.current?.scrollIntoView?.({ behavior: "smooth", block: "start" });
+    };
+    window.addEventListener("popstate", syncFromHash);
+    window.addEventListener("hashchange", syncFromHash);
+    return () => {
+      window.removeEventListener("popstate", syncFromHash);
+      window.removeEventListener("hashchange", syncFromHash);
+    };
+  }, [activeId]);
+
   const handleSelect = (id: string) => {
     if (id === activeId) return;
     pendingPlayRef.current = true;
     setActiveId(id);
     featuredRef.current?.scrollIntoView?.({ behavior: "smooth", block: "start" });
+    // pushState fires no events, so the hash-sync effect above won't loop.
+    window.history.pushState(null, "", `#${id}`);
   };
 
   return (
