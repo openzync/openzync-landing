@@ -41,6 +41,23 @@ export const demoVideos: DemoVideo[] = [
     poster: "/images/demo/ingest.jpg",
   },
   {
+    id: "enrichment-gating",
+    title: "Enrichment Gating",
+    description:
+      "The gate that decides what is worth remembering — and what to skip.",
+    durationLabel: "1:45",
+    fileName: "openzync-enrichment-gating_16x9.mp4",
+    poster: "/images/demo/enrichment-gating.jpg",
+  },
+  {
+    id: "structured-extraction",
+    title: "Structured Extraction",
+    description: "Turning conversations into structured facts and entities.",
+    durationLabel: "1:00",
+    fileName: "openzync-structured-extraction_16x9.mp4",
+    poster: "/images/demo/structured-extraction.jpg",
+  },
+  {
     id: "supersession",
     title: "Supersession",
     description:
@@ -72,5 +89,13 @@ export const demoVideos: DemoVideo[] = [
     durationLabel: "0:16",
     fileName: "openzync-communities_16x9.mp4",
     poster: "/images/demo/communities.jpg",
+  },
+  {
+    id: "tour",
+    title: "Complete Tour",
+    description: "The long tour: every workflow, end to end, in eight minutes.",
+    durationLabel: "8:13",
+    fileName: "openzync-tour_16x9.mp4",
+    poster: "/images/demo/tour.jpg",
   },
 ];
