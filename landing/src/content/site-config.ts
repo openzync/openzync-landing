@@ -88,12 +88,14 @@ export const breadcrumbLabels: Record<string, string> = {
   "/security": "Security",
   "/privacy": "Privacy Policy",
   "/terms": "Terms of Service",
+  "/demo": "Demo",
 };
 
 // ─── Footer links ───────────────────────────────────────────────────────────
 
 export const footerLinks = {
   product: [
+    { label: "Watch the Demo", href: "/demo" },
     { label: "Features", href: "/features" },
     { label: "Security", href: "/security" },
     { label: "Changelog", href: "/changelog" },
