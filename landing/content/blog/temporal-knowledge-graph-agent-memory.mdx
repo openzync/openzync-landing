@@ -15,7 +15,7 @@ OpenZync makes a different bet: **agent memory as a temporal knowledge graph, wh
 FastAPI monolith + ARQ workers + PostgreSQL 15 (pgvector) + Redis 7. The pipeline is four stages:
 
 1. **Ingest** — `POST /v1/projects/{id}/memory` persists conversation episodes immediately, with body-hash idempotency on the write path.
-2. **Enrich** — ARQ workers asynchronously extract entities, SPO facts, dialog classifications, and embeddings. The LLM provider is pluggable: OpenAI, Anthropic, Ollama, Azure, OpenRouter — bring your own keys.
+2. **Enrich** — ARQ workers asynchronously extract entities, SPO facts, dialog classifications, and embeddings. The LLM provider is pluggable: OpenAI, Anthropic, Ollama, Azure, or any OpenAI-compatible endpoint — bring your own keys.
 3. **Graph sync** — entities and relationships materialize into the graph layer.
 4. **Retrieve** — hybrid search: pgvector cosine + BM25 full-text + graph BFS, fused via Reciprocal Rank Fusion into structured prompt context.
 

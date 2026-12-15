@@ -47,7 +47,7 @@ export const features: Feature[] = [
   {
     title: "Multi-LLM Support",
     description:
-      "Works with OpenAI, Anthropic, Azure, OpenRouter, and local models via Ollama. Route tasks to different providers based on cost, latency, or capability.",
+      "Works with OpenAI, Anthropic, Azure, local models via Ollama, and any OpenAI-compatible endpoint. Route tasks to different providers based on cost, latency, or capability.",
     icon: "Brain",
     category: "llm",
     meta: "llm · shipped",
@@ -120,7 +120,7 @@ export const categories: {
   {
     key: "llm",
     label: "LLM Providers",
-    description: "OpenAI, Anthropic, Azure, OpenRouter, and local models via Ollama",
+    description: "OpenAI, Anthropic, Azure, local models via Ollama, and any OpenAI-compatible endpoint",
   },
   {
     key: "tools",

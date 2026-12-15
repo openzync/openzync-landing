@@ -18,7 +18,7 @@ export const statsData: StatItem[] = [
   {
     value: "5",
     label: "LLM Providers",
-    description: "OpenAI, Anthropic, Azure, OpenRouter, and Ollama",
+    description: "OpenAI, Anthropic, Azure, Ollama, and any OpenAI-compatible endpoint",
   },
   {
     value: "2",

@@ -31,7 +31,7 @@ export const faqItems: FaqItem[] = [
   {
     question: "Which LLM providers can I use with OpenZync?",
     answer:
-      "OpenZync works with OpenAI, Anthropic (Claude), Azure OpenAI, OpenRouter, and local models through Ollama. You can route different tasks to different providers based on cost, latency, or capability requirements.",
+      "OpenZync works with OpenAI, Anthropic (Claude), Azure OpenAI, local models through Ollama, and any OpenAI-compatible endpoint. You can route different tasks to different providers based on cost, latency, or capability requirements.",
   },
   {
     question: "Is OpenZync open source?",
