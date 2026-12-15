@@ -3,10 +3,11 @@
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X, ChevronDown } from "lucide-react";
+import { Menu, X, ChevronDown, CirclePlay } from "lucide-react";
 import { cn } from "@openzync/design-system";
 import { siteConfig, navItems } from "@/content/site-config";
 import { MegaMenu } from "./mega-menu";
+import { trackCtaClick } from "@/lib/analytics/events";
 
 /**
  * Landing page navigation bar with mega-menu dropdowns.
@@ -92,8 +93,18 @@ export function Navbar() {
           />
         </Link>
 
-        {/* Desktop mega-menu */}
-        <MegaMenu items={navItems} />
+        {/* Desktop mega-menu + Watch demo */}
+        <div className="ml-auto hidden lg:flex items-center gap-2">
+          <MegaMenu items={navItems} />
+          <Link
+            href="/demo"
+            onClick={() => trackCtaClick("navbar_watch_demo", "navbar")}
+            className="flex items-center gap-2 px-3 py-2 text-sm text-muted transition-colors hover:text-text"
+          >
+            <CirclePlay size={18} className="text-signal-dim" aria-hidden="true" />
+            Watch demo
+          </Link>
+        </div>
 
         {/* Mobile hamburger */}
         <button
@@ -200,6 +211,15 @@ export function Navbar() {
             );
           })}
 
+          <hr className="my-4 border-line" />
+          <Link
+            href="/demo"
+            onClick={() => trackCtaClick("navbar_watch_demo", "navbar")}
+            className="flex items-center gap-3 px-3 py-2.5 font-mono text-[11px] uppercase tracking-[0.08em] text-muted transition-colors hover:text-text hover:bg-surface-800"
+          >
+            <CirclePlay size={16} className="text-signal-dim" aria-hidden="true" />
+            Watch demo
+          </Link>
         </nav>
       </div>
     </header>
