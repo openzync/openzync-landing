@@ -159,7 +159,7 @@ export function MegaMenu({ items }: MegaMenuProps) {
             {hasChildren && isOpen && (
               <div
                 ref={(el) => { dropdownRefs.current[i] = el; }}
-                className="absolute top-full left-0 pt-2 z-50"
+                className={cn("absolute top-full pt-2 z-50", i >= items.length - 2 ? "right-0" : "left-0")}
               >
                 <div className="w-72 rounded-xl border border-line bg-surface-900 overflow-hidden">
                   {/* Children links */}

@@ -6,9 +6,7 @@ import { usePathname } from "next/navigation";
 import { Menu, X, ChevronDown } from "lucide-react";
 import { cn } from "@openzync/design-system";
 import { siteConfig, navItems } from "@/content/site-config";
-import { Button } from "@openzync/design-system";
 import { MegaMenu } from "./mega-menu";
-import { trackCtaClick } from "@/lib/analytics/events";
 
 /**
  * Landing page navigation bar with mega-menu dropdowns.
@@ -96,18 +94,6 @@ export function Navbar() {
 
         {/* Desktop mega-menu */}
         <MegaMenu items={navItems} />
-
-        {/* Desktop CTA */}
-        <div className="hidden lg:flex items-center gap-4">
-          <Link
-            href="https://docs.openzync.tech/en/latest/guides/quickstart.html"
-            onClick={() => trackCtaClick("navbar_get_started", "navbar")}
-          >
-            <Button variant="primary" size="md">
-              Self-host in 60s
-            </Button>
-          </Link>
-        </div>
 
         {/* Mobile hamburger */}
         <button
@@ -214,12 +200,6 @@ export function Navbar() {
             );
           })}
 
-          <hr className="my-4 border-line" />
-          <Link href="https://docs.openzync.tech/en/latest/guides/quickstart.html" className="block mt-2">
-            <Button variant="primary" size="md" className="w-full">
-              Self-host in 60s
-            </Button>
-          </Link>
         </nav>
       </div>
     </header>
