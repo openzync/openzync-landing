@@ -42,7 +42,7 @@ export const audienceTabs: AudienceTab[] = [
     label: "Product Managers",
     heading: "Features that ship, not infrastructure that distracts.",
     description:
-      "Your team should focus on agent behavior, not database drivers. OpenZync provides the memory infrastructure so you can build, measure, and iterate — with usage-based billing and observability out of the box.",
+      "Your team should focus on agent behavior, not database drivers. OpenZync provides the memory infrastructure so you can build, measure, and iterate — with observability built in.",
     links: [
       { label: "Feature Overview", href: "/features" },
       { label: "Roadmap", href: "https://docs.openzync.tech/en/latest/roadmap" },

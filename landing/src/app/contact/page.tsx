@@ -9,12 +9,11 @@ import { MonoMeta, SectionShell } from "@openzync/design-system";
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Get in touch with the OpenZync team — product questions, support, partnerships, press, and the maintainers behind the project.",
+    "Get in touch with the OpenZync maintainers — project questions, support, contributions, and sponsorship.",
   alternates: { canonical: "/contact" },
 };
 
 const nextSteps = [
-  "We reply within two business days.",
   "Urgent or code-related? Open a GitHub issue for the fastest response.",
   "Found a security problem? Report it privately via a GitHub security advisory.",
 ];
@@ -37,8 +36,8 @@ export default function ContactPage() {
             Contact
           </h1>
           <p className="mt-6 max-w-2xl text-lg text-muted">
-            Questions, support, partnerships, or press — talk to the people who
-            build OpenZync.
+            Questions, support, or contributions — talk to the maintainers and
+            community who build OpenZync in the open.
           </p>
         </div>
       </section>

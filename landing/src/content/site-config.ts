@@ -46,7 +46,6 @@ export const navItems: NavItem[] = [
       { label: "Contributing Guide", href: "https://docs.openzync.tech/en/latest/guides/contributing.html", description: "How to contribute" },
     ],
     highlights: [
-      { label: "Try the Demo", href: "https://demo.openzync.tech" },
       { label: "View on GitHub", href: "https://github.com/openzync/openzync-core" },
     ],
   },
@@ -55,7 +54,7 @@ export const navItems: NavItem[] = [
     children: [
       { label: "Blog", href: "/blog", description: "Engineering, releases, and community" },
       { label: "Changelog", href: "/changelog", description: "Version release notes" },
-      { label: "Events", href: "/events", description: "Meet the team and community" },
+      { label: "Events", href: "/events", description: "Meet the community and maintainers" },
       { label: "Releases", href: "https://github.com/openzync/openzync-core/releases", description: "GitHub releases" },
     ],
     highlights: [
@@ -63,9 +62,9 @@ export const navItems: NavItem[] = [
     ],
   },
   {
-    label: "Company",
+    label: "Project",
     children: [
-      { label: "About Us", href: "/about", description: "Our mission and team" },
+      { label: "About", href: "/about", description: "What OpenZync is and who maintains it" },
       { label: "Security", href: "/security", description: "Controls, deployment, and disclosure" },
       { label: "Contact", href: "/contact", description: "Get in touch" },
       { label: "Sponsorship", href: "https://github.com/sponsors/openzync", description: "Support the project" },
@@ -111,7 +110,7 @@ export const footerLinks = {
     { label: "Releases", href: "https://github.com/openzync/openzync-core/releases" },
     { label: "LLMs.txt", href: "/llms.txt" },
   ],
-  company: [
+  project: [
     { label: "About", href: "/about" },
     { label: "Contact", href: "/contact" },
     { label: "Sponsorship", href: "https://github.com/sponsors/openzync" },

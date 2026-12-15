@@ -19,7 +19,7 @@ const footerColumns = [
   { key: "product", label: "Product", links: footerLinks.product },
   { key: "community", label: "Community", links: footerLinks.community },
   { key: "updates", label: "Updates", links: footerLinks.updates },
-  { key: "company", label: "Company", links: footerLinks.company },
+  { key: "project", label: "Project", links: footerLinks.project },
   { key: "legal", label: "Legal", links: footerLinks.legal },
 ];
 

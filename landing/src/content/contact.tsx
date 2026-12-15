@@ -19,7 +19,7 @@ export const contactChannels: ContactChannel[] = [
   {
     label: "Email",
     value: "hello@openzync.tech",
-    description: "Replies within two business days.",
+    description: "For project questions and support.",
     href: "mailto:hello@openzync.tech",
     icon: Mail,
   },
@@ -42,11 +42,10 @@ export const contactChannels: ContactChannel[] = [
 ];
 
 export const contactTopics = [
-  "Product question",
+  "Project question",
   "Support",
-  "Sales & enterprise",
-  "Partnership",
-  "Press",
+  "Contribution",
+  "Sponsorship",
   "Other",
 ] as const;
 

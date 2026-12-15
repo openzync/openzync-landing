@@ -5,7 +5,7 @@ import { LegalSection } from "@/components/landing/legal-section";
 
 export const metadata: Metadata = {
   title: "Terms of Service",
-  description: "OpenZync terms of service — the terms governing use of our platform and services.",
+  description: "OpenZync terms of service — the terms governing use of the open-source software, SDKs, APIs, documentation, and this website.",
   alternates: { canonical: "/terms" },
 };
 
@@ -40,8 +40,8 @@ export default function TermsPage() {
           <LegalSection title="Description of Service">
             <p>
               OpenZync provides persistent, graph-based memory infrastructure for AI agents.
-              The Service includes a cloud-hosted platform, open-source software, SDKs, APIs,
-              and related documentation (&ldquo;the Software&rdquo;).
+              The Service includes the open-source software, SDKs, APIs, documentation, and
+              this website (&ldquo;the Software&rdquo;).
             </p>
           </LegalSection>
 
@@ -69,7 +69,6 @@ export default function TermsPage() {
               <li>Attempt to bypass or circumvent any security measures</li>
               <li>Interfere with or disrupt the integrity or performance of the Service</li>
               <li>Use the Service to store or process sensitive personal data without appropriate safeguards</li>
-              <li>Reverse engineer the cloud-hosted Service (the open-source Software is exempt)</li>
             </ul>
           </LegalSection>
 

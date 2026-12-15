@@ -9,24 +9,6 @@ import { JsonLd } from "@/components/json-ld";
 import { siteConfig } from "@/content/site-config";
 
 export default function HomePage() {
-  const organizationSchema = {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    name: "OpenZync",
-    url: "https://openzync.tech",
-    logo: "https://openzync.tech/images/openzync-logo-dark.svg",
-    description: siteConfig.description,
-    sameAs: [
-      "https://github.com/openzync",
-      siteConfig.links.twitter,
-    ],
-    contactPoint: {
-      "@type": "ContactPoint",
-      email: "hello@openzync.tech",
-      contactType: "sales",
-    },
-  };
-
   const softwareSchema = {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
@@ -53,7 +35,6 @@ export default function HomePage() {
 
   return (
     <>
-      <JsonLd data={organizationSchema} />
       <JsonLd data={softwareSchema} />
       <Hero />
       <CredibilityWall />

@@ -103,14 +103,6 @@ export default async function BlogPostPage({ params }: Props) {
       "@type": "Person",
       name: post.author,
     },
-    publisher: {
-      "@type": "Organization",
-      name: siteConfig.name,
-      logo: {
-        "@type": "ImageObject",
-        url: `${siteConfig.url}/images/openzync-logo-dark.svg`,
-      },
-    },
     mainEntityOfPage: {
       "@type": "WebPage",
       "@id": canonicalUrl,

@@ -20,7 +20,7 @@ import {
 
 export const metadata: Metadata = {
   title: "About",
-  description: "Learn about OpenZync, the team behind persistent agent memory infrastructure.",
+  description: "Learn about OpenZync, the open-source persistent agent memory project maintained by its contributors on GitHub.",
   alternates: { canonical: "/about" },
 };
 
@@ -35,7 +35,7 @@ const values = [
     icon: Shield,
     title: "Production Safety",
     description:
-      "Idempotency, audit trails, circuit breakers, and structured error handling. We design for the worst case, not the happy path.",
+      "Idempotency, audit trails, circuit breakers, and structured error handling. Designed for the worst case, not just the happy path.",
   },
   {
     icon: Code,
@@ -106,16 +106,19 @@ export default function AboutPage() {
             What is OpenZync?
           </h1>
           <p className="mt-6 max-w-2xl text-lg text-muted">
-            OpenZync is an open source persistent memory infrastructure for AI
-            agents. It creates, stores, and manages agent memory — knowledge
-            graphs, session context, and entity relationships — that agents can
-            read from, write to, and reason over across conversations.
+            OpenZync is an open-source project — not a company or commercial
+            vendor. It provides persistent memory infrastructure for AI agents:
+            knowledge graphs, session context, and entity relationships that
+            agents can read from, write to, and reason over across
+            conversations. The project is maintained by named contributors on
+            GitHub, and its core is licensed under AGPLv3 with no commercial
+            license offered.
           </p>
           <p className="mt-4 max-w-2xl text-muted">
             It ships with support for 3 graph backends (PostgreSQL, FalkorDB,
             SurrealDB) and integrations with 5 LLM providers (OpenAI, Anthropic,
-            Azure, Ollama, and any OpenAI-compatible endpoint) — a system for
-            teams building production-grade agent memory infrastructure.
+            Azure, Ollama, and any OpenAI-compatible endpoint) — available to
+            anyone building production-grade agent memory infrastructure.
           </p>
         </div>
       </section>
@@ -124,19 +127,19 @@ export default function AboutPage() {
         <SectionHeader
           index="MISSION"
           title="Memory is the missing layer."
-          lede="Agents are transforming how we interact with software, but they are fundamentally limited without durable memory."
+          lede="Agents are limited without durable memory — closing that gap is why this project exists."
         />
         <div className="mt-10 max-w-2xl space-y-4 text-muted">
           <p>
             Every reset loses context, every cold start wastes tokens
             re-building state, and every failure requires replaying from
-            scratch. OpenZync solves this with a persistent, graph-based memory
-            layer that agents read from, write to, and reason over.
+            scratch. OpenZync exists to fix that: a persistent, graph-based
+            memory layer that agents read from, write to, and reason over.
           </p>
           <p>
             Three graph backends, five LLM providers, observability and
-            structured logging in the core — designed for production from day
-            one.
+            structured logging in the core — built in the open for production
+            workloads.
           </p>
         </div>
         <StatGrid cols={3} className="mt-12">
@@ -171,8 +174,8 @@ export default function AboutPage() {
       <SectionShell divider>
         <SectionHeader
           index="VALUES"
-          title="What we believe."
-          lede="The engineering commitments behind the code."
+          title="Project principles."
+          lede="The engineering principles behind the code and its reviews."
         />
         <DataGrid cols={3} className="mt-12">
           {values.map((value) => {
@@ -201,15 +204,15 @@ export default function AboutPage() {
 
       <SectionShell divider>
         <SectionHeader
-          index="TEAM"
+          index="MAINTAINERS"
           title="Maintainers."
-          lede="Built and maintained by a small core team."
+          lede="Built and maintained in the open by contributors on GitHub."
           action={
             <Link
               href="/contact"
               className="font-mono text-sm text-signal transition-colors hover:text-signal-dim"
             >
-              Contact the team <span aria-hidden="true">→</span>
+              Contact the maintainers <span aria-hidden="true">→</span>
             </Link>
           }
         />
