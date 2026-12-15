@@ -4,6 +4,8 @@
 
 export const VIDEO_BASE_URL = "https://media.openzync.tech";
 
+export const DEFAULT_DEMO_VIDEO_ID = "walkthrough";
+
 export interface DemoVideo {
   id: string;
   title: string;

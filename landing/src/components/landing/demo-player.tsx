@@ -2,12 +2,22 @@
 
 import { useEffect, useRef, useState } from "react";
 import { cn, MonoMeta } from "@openzync/design-system";
-import { VIDEO_BASE_URL, demoVideos } from "@/content/demo-videos";
+import {
+  DEFAULT_DEMO_VIDEO_ID,
+  VIDEO_BASE_URL,
+  demoVideos,
+} from "@/content/demo-videos";
+
+const defaultVideo =
+  demoVideos.find((video) => video.id === DEFAULT_DEMO_VIDEO_ID) ??
+  demoVideos[0];
 
 /** "#<slug>" deep link → that video id; anything else → the featured default. */
 function resolveHashId(): string {
   const slug = window.location.hash.replace(/^#/, "");
-  return demoVideos.some((video) => video.id === slug) ? slug : demoVideos[0].id;
+  return demoVideos.some((video) => video.id === slug)
+    ? slug
+    : DEFAULT_DEMO_VIDEO_ID;
 }
 
 /**
@@ -16,9 +26,9 @@ function resolveHashId(): string {
  * featured video, scrolls it into view, and starts playback after render.
  */
 export function DemoPlayer() {
-  const [activeId, setActiveId] = useState(demoVideos[0].id);
+  const [activeId, setActiveId] = useState(DEFAULT_DEMO_VIDEO_ID);
   const active =
-    demoVideos.find((video) => video.id === activeId) ?? demoVideos[0];
+    demoVideos.find((video) => video.id === activeId) ?? defaultVideo;
   const videoRef = useRef<HTMLVideoElement>(null);
   const featuredRef = useRef<HTMLDivElement>(null);
   const pendingPlayRef = useRef(false);
@@ -36,11 +46,11 @@ export function DemoPlayer() {
   }, [active.id]);
 
   // Deep link on mount: load that film featured + paused (no play, no scroll).
-  // Initial state is always demoVideos[0], so compare against it directly.
+  // Initial state is always DEFAULT_DEMO_VIDEO_ID, so compare against it directly.
   useEffect(() => {
     const id = resolveHashId();
     // eslint-disable-next-line react-hooks/set-state-in-effect -- mount-only sync from window.location.hash; initial state stays SSR-safe
-    if (id !== demoVideos[0].id) setActiveId(id);
+    if (id !== DEFAULT_DEMO_VIDEO_ID) setActiveId(id);
   }, []);
 
   // Back/forward or manual hash edit: re-feature the hashed film, paused,
