@@ -5,7 +5,7 @@ excerpt: "What breaks when three write paths disagree about the same fact — an
 author: "OpenZync Team"
 category: "engineering"
 seoTitle: "Fact Supersession for Agent Memory: OpenZync Report"
-seoDescription: "Why three write paths must converge on one fact-supersession state machine, how three indexes fuse by rank, and what an 87.1% LongMemEval-S run does not show."
+seoDescription: "Why three write paths must converge on one fact-supersession state machine, how three indexes fuse by rank, and what an 87.2% LongMemEval-S run does not show."
 keywords: "agent memory, fact supersession, temporal knowledge graph, LongMemEval, reciprocal rank fusion"
 image: "/images/blog/fact-supersession.svg"
 ---
@@ -14,7 +14,7 @@ image: "/images/blog/fact-supersession.svg"
 
 A memory system for AI agents assumes a fact arrives once. In practice it arrives many times, from independent writers, each with its own idea of what a conflict means. This report documents what happened when three write paths in OpenZync disagreed about the same subject–predicate–object fact: the extraction worker silently dropped the incoming fact, the API ingest endpoint rejected the whole batch with a 409, and cross-episode extraction let both facts remain active at once. Each behaviour was locally reasonable. Together they made the store's answer to “is this true now?” depend on which code path wrote last.
 
-The contribution is a single supersession state machine that all three paths converge on — the old fact's validity range closes and the new fact opens in the same transaction, nothing dropped, nothing rejected, nothing coexisting without history (ADR-005). We also report a reproducible LongMemEval-S run over 500 questions: 87.1% overall, with the full per-category split and retrieval recall at k = 1, 5 and 10.
+The contribution is a single supersession state machine that all three paths converge on — the old fact's validity range closes and the new fact opens in the same transaction, nothing dropped, nothing rejected, nothing coexisting without history (ADR-005). We also report a reproducible LongMemEval-S run over 500 questions: 87.2% overall, with the full per-category split and retrieval recall at k = 1, 5 and 10.
 
 Two caveats belong here rather than at the end. The run predates the v1.0.0 tag, and it is one run judged by one model. No ablation isolates the contribution of supersession to the score.
 
@@ -199,7 +199,7 @@ Two methodology points belong with the number rather than after it. First, this 
 
 | Category | Accuracy |
 |---|---|
-| Overall (500 questions) | **87.1 %** |
+| Overall (500 questions) | **87.2 %** |
 | Temporal reasoning | 100 % (133/133) |
 | Knowledge update | 100 % (78/78) |
 | Single-session, assistant | 100 % (56/56) |
@@ -208,7 +208,7 @@ Two methodology points belong with the number rather than after it. First, this 
 | Single-session, preference | 50.0 % (15/30) |
 | Retrieval R@1 / R@5 / R@10 | 0.816 / 0.834 / 0.840 |
 
-![LongMemEval-S by category: overall 87.1%, with temporal reasoning, knowledge update and single-session assistant at 100%, single-session user at 92.9%, multi-session at 66.9% and single-session preference at 50.0%](/images/blog/longmemeval-category-breakdown.svg)
+![LongMemEval-S by category: overall 87.2%, with temporal reasoning, knowledge update and single-session assistant at 100%, single-session user at 92.9%, multi-session at 66.9% and single-session preference at 50.0%](/images/blog/longmemeval-category-breakdown.svg)
 
 Read the table top-down and it looks like a system with three solved categories and two broken ones. Read it beside the recall numbers and the picture is less flattering and more interesting.
 
@@ -252,7 +252,7 @@ The number in section 6 is a single observation, and the list of things that cou
 
 ### What would falsify this
 
-Concretely: a same-harness head-to-head in which another system matches or beats 87.1% overall while sharing the conflict behaviour this paper argues against; an ablation with supersession disabled that leaves knowledge-update accuracy unchanged; a second judge whose per-category numbers move by more than a few points; or an inspection of the failing multi-session reasoning traces showing the needed memory was never retrieved, which would move the diagnosis from assembly to extraction. Each is a specific experiment. None has been run.
+Concretely: a same-harness head-to-head in which another system matches or beats 87.2% overall while sharing the conflict behaviour this paper argues against; an ablation with supersession disabled that leaves knowledge-update accuracy unchanged; a second judge whose per-category numbers move by more than a few points; or an inspection of the failing multi-session reasoning traces showing the needed memory was never retrieved, which would move the diagnosis from assembly to extraction. Each is a specific experiment. None has been run.
 
 ## 8. Reproduction
 

@@ -42,7 +42,7 @@ export function Proof() {
       />
       <StatGrid cols={4} className="mt-12">
         <StatBlock
-          value="87.1%"
+          value="87.2%"
           label="LongMemEval-S"
           sub="500 questions · 2026.10"
           flag

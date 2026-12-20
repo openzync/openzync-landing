@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="627" viewBox="0 0 1200 627" role="img" aria-label="LongMemEval-S 2026 band: scores sorted descending from OMEGA at 95.4 down to Mem0's old algorithm at 67.8, with OpenZync at 87.1 highlighted">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="627" viewBox="0 0 1200 627" role="img" aria-label="LongMemEval-S 2026 band: scores sorted descending from OMEGA at 95.4 down to Mem0's old algorithm at 67.8, with OpenZync at 87.2 highlighted">
   <rect width="1200" height="627" fill="#0B0D12"/>
 
   <!-- title block -->
@@ -29,7 +29,7 @@
   <!-- OpenZync highlighted: the only row allowed signal #78A9F2 -->
   <rect x="440" y="410" width="540" height="30" rx="6" fill="#78A9F2"/>
   <text x="64"  y="434" fill="#FFFFFF" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="28" font-weight="600">OpenZync</text>
-  <text x="994" y="435" fill="#78A9F2" font-family="IBM Plex Mono, monospace" font-size="30" font-weight="500">87.1</text>
+  <text x="994" y="435" fill="#78A9F2" font-family="IBM Plex Mono, monospace" font-size="30" font-weight="500">87.2</text>
 
   <rect x="440" y="458" width="528" height="30" rx="6" fill="#2E3A4E"/>
   <text x="64"  y="482" fill="#A8B5C5" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="28">Supermemory</text>

@@ -1,13 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" role="img" aria-label="LongMemEval-S results by category: temporal reasoning, single-session assistant, and knowledge update at 100 percent, single-session user at 92.9 percent, multi-session at 66.9 percent, and single-session preference at 50 percent, against an overall 87.1 percent dashed reference line">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" role="img" aria-label="LongMemEval-S results by category: temporal reasoning, single-session assistant, and knowledge update at 100 percent, single-session user at 92.9 percent, multi-session at 66.9 percent, and single-session preference at 50 percent, against an overall 87.2 percent dashed reference line">
   <rect width="1200" height="500" fill="#0D1117" rx="16"/>
 
   <!-- caption -->
   <text x="48" y="46" fill="#D0D7E0" font-family="Inter, system-ui, sans-serif" font-size="17" font-weight="600">longmemeval-s by category</text>
   <text x="48" y="68" fill="#8A99AB" font-family="Inter, system-ui, sans-serif" font-size="12">graded accuracy · question counts in parentheses · judge errors reported separately</text>
 
-  <!-- overall reference line at 87.1% -->
+  <!-- overall reference line at 87.2% -->
   <line x1="992" y1="86" x2="992" y2="432" stroke="#7A9BC4" stroke-width="1.5" stroke-dasharray="6 5"/>
-  <text x="992" y="80" fill="#7A9BC4" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" font-weight="600">overall 87.1%</text>
+  <text x="992" y="80" fill="#7A9BC4" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" font-weight="600">overall 87.2%</text>
 
   <!-- bars: x0=330, 100% = 760px -->
   <!-- temporal-reasoning 100.0% (133) -->

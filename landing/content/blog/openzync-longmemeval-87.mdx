@@ -1,11 +1,11 @@
 ---
-title: "87.1% on LongMemEval-S: The Harness Matters More Than the Score"
+title: "87.2% on LongMemEval-S: The Harness Matters More Than the Score"
 date: "2026-10-10"
 excerpt: "We ran LongMemEval-S end to end — 500 questions, full methodology disclosed. The number is mid-band in 2026's leaderboard, and the reasons the field's numbers don't compare are the real story."
 author: "OpenZync Team"
 category: "engineering"
-seoTitle: "OpenZync LongMemEval-S 87.1% — Full Methodology and Harness Details"
-seoDescription: "OpenZync scores 87.1% on LongMemEval-S (500 questions). Full methodology: Nemotron Ultra judge, retrieval-judged (no answer LLM), R@1 81.6%. Plus why 2026 memory benchmark numbers don't compare."
+seoTitle: "OpenZync LongMemEval-S 87.2% — Full Methodology and Harness Details"
+seoDescription: "OpenZync scores 87.2% on LongMemEval-S (500 questions). Full methodology: Nemotron Ultra judge, retrieval-judged (no answer LLM), R@1 81.6%. Plus why 2026 memory benchmark numbers don't compare."
 keywords: "LongMemEval, agent memory benchmark, OpenZync benchmark, memory evaluation, LLM judge"
 image: "/images/blog/longmemeval-harness-pipeline.svg"
 ---
@@ -22,14 +22,14 @@ We built the harness anyway — the alternative is claiming reconstruction-over-
 
 | Metric | Value |
 | --- | --- |
-| Overall | **87.1%** |
+| Overall | **87.2%** |
 | Questions | 500 |
 | Recall@1 | 81.6% |
 | Recall@5 | 83.4% |
 | Recall@10 | 84.0% |
 | Judge errors | 0/500 — tracked separately; fail-closed headline, graded accuracy excludes them |
 
-![LongMemEval-S results by category: temporal reasoning, single-session assistant, and knowledge update at 100 percent, single-session user at 92.9 percent, multi-session at 66.9 percent, and single-session preference at 50 percent, against an overall 87.1 percent dashed reference line](/images/blog/longmemeval-category-breakdown.svg)
+![LongMemEval-S results by category: temporal reasoning, single-session assistant, and knowledge update at 100 percent, single-session user at 92.9 percent, multi-session at 66.9 percent, and single-session preference at 50 percent, against an overall 87.2 percent dashed reference line](/images/blog/longmemeval-category-breakdown.svg)
 
 Per category, from the run JSON:
 
@@ -62,23 +62,23 @@ The honest reading. We are at ceiling on the three categories that reward tempor
 
 ## 4. The 2026 band
 
-![LongMemEval-S scores published in 2026 sorted from OMEGA at 95.4 down to Mem0&rsquo;s old algorithm at 67.8, with OpenZync at 87.1 highlighted and the 91.8 oracle ceiling as a dashed line](/images/blog/longmemeval-leaderboard-2026.svg)
+![LongMemEval-S scores published in 2026 sorted from OMEGA at 95.4 down to Mem0&rsquo;s old algorithm at 67.8, with OpenZync at 87.2 highlighted and the 91.8 oracle ceiling as a dashed line](/images/blog/longmemeval-leaderboard-2026.svg)
 
-Where our 87.1 sits, with the published stacks:
+Where our 87.2 sits, with the published stacks:
 
 - **OMEGA: 95.4** ([omegamax.co/benchmarks](https://omegamax.co/benchmarks)) — the top of the band
 - **Mastra Observational Memory: 94.87** with a gpt-5-mini reader, **93.27** with gemini-3-pro, **89.20** with gemini-3-flash, **84.23** with gpt-4o ([cersei.tryatlas.cc/docs/bench-memory](https://cersei.tryatlas.cc/docs/bench-memory)) — one system, 10.6 points of reader-model spread
 - **Mem0: 94.4** on the new algorithm (managed platform), **67.8** on the old algorithm ([mem0.ai/blog](https://mem0.ai/blog/mem0-the-token-efficient-memory-algorithm)) — same system, 26.6 points apart
 - **Hindsight: 91.4** (gemini-3-pro)
 - **Zep: 90.2** (451/500), reader gpt-5.4, cross-encoder plus multi-scope retrieval, 4,408 median tokens per question ([getzep.com/research](https://www.getzep.com/research/))
-- **OpenZync: 87.1** — Nemotron Ultra judge, retrieval-judged, no reranker (this post)
+- **OpenZync: 87.2** — Nemotron Ultra judge, retrieval-judged, no reranker (this post)
 - **Emergence: 86** (gpt-4o reader; their framing was 86 against Zep&rsquo;s then-71.2 at comparable latency, [emergence.ai/blog](https://www.emergence.ai/blog/sota-on-longmemeval-with-rag))
 - **Supermemory: 85.2** (gemini-3-pro)
 - **Oracle ceiling: 91.8** — GPT-4o offline reading of the full history, per the LongMemEval paper
 
 The spread runs from 67.8 to 95.4, and most of it is method: which reader answers, which judge grades, how much context gets stuffed, whether a cross-encoder sits in the middle. Mem0&rsquo;s old-versus-new comparison is the cleanest proof — the architecture did not become 26.6 points better; the pipeline did. Mastra&rsquo;s four rows are the second: 10.6 points from the reader model alone. Everyone&rsquo;s number is republishable only with their exact stack — hence the harness section below.
 
-Two cautionary datapoints before anyone quotes a tier list. Omi&rsquo;s 83.3% is on a 36-question oracle-variant subset, not the full S haystack — a different, easier benchmark wearing the same name. And M3 Memory&rsquo;s [published 89.0%](https://github.com/xiaowu0162/LongMemEval/issues/43) comes with R@10 at 96.8%, a &plusmn;0.7pp reproducibility note, and a 6.4% no-retrieval floor — a sanity anchor for what a system should score by answering nothing at all. Our 87.1 is mid-band. That is the claim: mid-band, fully disclosed, weak categories named in the same post.
+Two cautionary datapoints before anyone quotes a tier list. Omi&rsquo;s 83.3% is on a 36-question oracle-variant subset, not the full S haystack — a different, easier benchmark wearing the same name. And M3 Memory&rsquo;s [published 89.0%](https://github.com/xiaowu0162/LongMemEval/issues/43) comes with R@10 at 96.8%, a &plusmn;0.7pp reproducibility note, and a 6.4% no-retrieval floor — a sanity anchor for what a system should score by answering nothing at all. Our 87.2 is mid-band. That is the claim: mid-band, fully disclosed, weak categories named in the same post.
 
 ## 5. The harness
 
@@ -111,7 +111,7 @@ make benchmark ARGS="--workers 8"       # concurrent judging, identical verdicts
 
 **R@10 versus R@1 is a ranking problem, not a recall problem.** The right memory is in the top ten almost every time. The reranker A/B is the obvious next experiment, and both flags already exist: `--reranker` to turn it on, `--baseline` for a pure-vector comparison run. The gap between those two numbers and this one is the actual roadmap item.
 
-**Publish the harness before the score.** A number without a manifest is a press release. The per-question JSON, the fingerprints, and the commands above are in the repo before anyone quotes the 87.1 — that ordering is the point of this post.
+**Publish the harness before the score.** A number without a manifest is a press release. The per-question JSON, the fingerprints, and the commands above are in the repo before anyone quotes the 87.2 — that ordering is the point of this post.
 
 Next: the reranker and baseline ablations (the `--reranker` and `--baseline` runs already exist in the harness), and a LongMemEval-M (1.5M-token) run to see whether the temporal graph holds up when the haystack stops fitting in anyone&rsquo;s context window.
 
