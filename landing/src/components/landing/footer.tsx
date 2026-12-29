@@ -130,20 +130,36 @@ export function Footer() {
                 hello@openzync.tech
               </a>
             </div>
-            <a
-              href="https://circlesaasboard.com/startup/openzync-9f574b"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="block w-fit"
-            >
-              <Image
-                src="/images/circlesaas-badge-dark.svg"
-                alt="Featured on CircleSaaS"
-                width={180}
-                height={69}
-                className="h-auto w-[180px]"
-              />
-            </a>
+            <div className="flex flex-wrap items-center gap-4">
+              <a
+                href="https://circlesaasboard.com/startup/openzync-9f574b"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block w-fit shrink-0"
+              >
+                <Image
+                  src="/images/circlesaas-badge-dark.svg"
+                  alt="Featured on CircleSaaS"
+                  width={180}
+                  height={69}
+                  className="h-auto w-[180px]"
+                />
+              </a>
+              <a
+                href="https://www.launchnests.com/products/openzync-a328ad"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block w-fit shrink-0"
+              >
+                <Image
+                  src="/images/launchnests-badge-dark.svg"
+                  alt="Featured on LaunchNests"
+                  width={216}
+                  height={54}
+                  className="h-auto w-[216px]"
+                />
+              </a>
+            </div>
           </div>
         </div>
 
