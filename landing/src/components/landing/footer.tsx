@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import type { ComponentType } from "react";
 import { GitFork, Mail } from "lucide-react";
@@ -102,30 +103,46 @@ export function Footer() {
             </p>
           </div>
 
-          {/* Social row */}
-          <div className="flex flex-wrap items-center gap-2">
-            {footerSocialLinks.map((s) => {
-              const Icon = socialIcons[s.icon] ?? GitFork;
-              return (
-                <a
-                  key={s.label}
-                  href={s.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex size-9 items-center justify-center rounded-none border border-line text-dim transition-colors hover:bg-surface-900 hover:text-text"
-                  aria-label={s.label}
-                  onClick={() => trackSocialClick(s.label.toLowerCase())}
-                >
-                  <Icon size={16} />
-                </a>
-              );
-            })}
+          {/* Social row + badge */}
+          <div className="flex flex-col items-start gap-5 md:items-end">
+            <div className="flex flex-wrap items-center gap-2">
+              {footerSocialLinks.map((s) => {
+                const Icon = socialIcons[s.icon] ?? GitFork;
+                return (
+                  <a
+                    key={s.label}
+                    href={s.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex size-9 items-center justify-center rounded-none border border-line text-dim transition-colors hover:bg-surface-900 hover:text-text"
+                    aria-label={s.label}
+                    onClick={() => trackSocialClick(s.label.toLowerCase())}
+                  >
+                    <Icon size={16} />
+                  </a>
+                );
+              })}
+              <a
+                href="mailto:hello@openzync.tech"
+                className="flex items-center gap-2 rounded-none border border-line px-3 py-2 font-mono text-[11px] text-dim transition-colors hover:bg-surface-900 hover:text-text"
+              >
+                <Mail size={14} />
+                hello@openzync.tech
+              </a>
+            </div>
             <a
-              href="mailto:hello@openzync.tech"
-              className="flex items-center gap-2 rounded-none border border-line px-3 py-2 font-mono text-[11px] text-dim transition-colors hover:bg-surface-900 hover:text-text"
+              href="https://circlesaasboard.com/startup/openzync-9f574b"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="block w-fit"
             >
-              <Mail size={14} />
-              hello@openzync.tech
+              <Image
+                src="/images/circlesaas-badge-dark.svg"
+                alt="Featured on CircleSaaS"
+                width={180}
+                height={69}
+                className="h-auto w-[180px]"
+              />
             </a>
           </div>
         </div>
