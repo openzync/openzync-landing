@@ -103,7 +103,7 @@ export function Footer() {
             </p>
           </div>
 
-          {/* Social row + badge */}
+          {/* Social row + badges */}
           <div className="flex flex-col items-start gap-5 md:items-end">
             <div className="flex flex-wrap items-center gap-2">
               {footerSocialLinks.map((s) => {
@@ -160,6 +160,20 @@ export function Footer() {
                 />
               </a>
             </div>
+            <a
+              href="https://opensourcealternative.dev/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="block w-fit shrink-0"
+            >
+              <Image
+                src="/images/opensourcealternative-badge.svg"
+                alt="Listed on Open Source Alternative"
+                width={219}
+                height={20}
+                className="h-auto w-[219px]"
+              />
+            </a>
           </div>
         </div>
 
