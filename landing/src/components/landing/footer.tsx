@@ -174,6 +174,21 @@ export function Footer() {
                 className="h-auto w-[219px]"
               />
             </a>
+            <a
+              href="https://www.producthunt.com/products/openzync?embed=true&utm_source=badge-featured&utm_medium=badge&utm_campaign=badge-openzync"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="block w-fit shrink-0"
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element -- remote live PH widget (vote count rendered server-side); optimizer/next-image would cache it stale */}
+              <img
+                src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1389392&theme=dark&t=1798545149535"
+                alt="OpenZync - Persistent memory infrastructure for AI agents | Product Hunt"
+                width={250}
+                height={54}
+                className="h-auto w-[250px]"
+              />
+            </a>
           </div>
         </div>
 

@@ -20,7 +20,7 @@ export function proxy(request: NextRequest) {
     "default-src 'self'",
     `script-src ${scriptSrc}`,
     `style-src 'self' 'nonce-${nonce}'`,
-    "img-src 'self' data: blob: https://*.google-analytics.com https://*.googletagmanager.com",
+    "img-src 'self' data: blob: https://api.producthunt.com https://*.google-analytics.com https://*.googletagmanager.com",
     "font-src 'self' data:",
     "media-src 'self' https://media.openzync.tech",
     "connect-src 'self' https://*.google-analytics.com https://*.googletagmanager.com",
