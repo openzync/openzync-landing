@@ -87,7 +87,7 @@ export const features: Feature[] = [
   {
     title: "Prompt Versioning",
     description:
-      "Version-controlled prompt templates per organization with rollback support. Changes are tracked and reviewed like code changes.",
+      "Prompt templates ship as versioned .jinja2 files declared in the worker manifest and cached at startup. Changes go through git, not a runtime API.",
     icon: "FileCode",
     category: "llm",
     meta: "llm · shipped",

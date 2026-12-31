@@ -2,11 +2,21 @@ import type { Metadata } from "next";
 import { Breadcrumbs, buildBreadcrumbSegments } from "@/components/landing/breadcrumbs";
 import { CtaSection } from "@/components/landing/cta-section";
 import { LegalSection } from "@/components/landing/legal-section";
+import { buildOpenGraph, buildTwitter } from "@/lib/seo";
+
+const termsDescription =
+  "OpenZync terms of service — the terms governing use of the open-source software, SDKs, APIs, documentation, and this website.";
 
 export const metadata: Metadata = {
   title: "Terms of Service",
-  description: "OpenZync terms of service — the terms governing use of the open-source software, SDKs, APIs, documentation, and this website.",
+  description: termsDescription,
   alternates: { canonical: "/terms" },
+  openGraph: buildOpenGraph({
+    title: "Terms of Service",
+    description: termsDescription,
+    path: "/terms",
+  }),
+  twitter: buildTwitter({ title: "Terms of Service", description: termsDescription }),
 };
 
 /**

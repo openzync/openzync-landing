@@ -5,7 +5,7 @@ import { ArrowRight } from "lucide-react";
 import { Button, cn, MonoMeta, ProductFrame } from "@openzync/design-system";
 import { latestRelease } from "@/content/releases";
 import { siteConfig } from "@/content/site-config";
-import { trackCtaClick } from "@/lib/analytics/events";
+import { trackCtaClick, trackDocClick } from "@/lib/analytics/events";
 
 type NodeId = "session" | "agent" | "entity" | "user" | "fact" | "episode" | "tool" | "blob";
 
@@ -59,7 +59,7 @@ export function Hero() {
         {/* ── Left: dateline, headline, lede, CTAs ─────────────────────── */}
         <div>
           <MonoMeta className="block">
-            {latestRelease.date.slice(0, 7).replace("-", ".")} — openzync v{latestRelease.version}
+            {latestRelease.date.slice(0, 7).replace("-", ".")} — AI agent memory · openzync v{latestRelease.version}
           </MonoMeta>
           <h1 className="mt-5 font-display text-4xl font-medium leading-[1.08] text-text sm:text-5xl lg:text-6xl">
             Graph memory that
@@ -74,7 +74,10 @@ export function Hero() {
           <div className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-4">
             <Link
               href="https://docs.openzync.tech/en/latest/guides/quickstart.html"
-              onClick={() => trackCtaClick("hero_get_started", "hero")}
+              onClick={() => {
+                trackCtaClick("hero_get_started", "hero");
+                trackDocClick("/guides/quickstart.html");
+              }}
             >
               <Button variant="primary" size="lg" icon={<ArrowRight size={18} />}>
                 Self-host in 60s

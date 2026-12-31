@@ -1,13 +1,19 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { Breadcrumbs, buildBreadcrumbSegments } from "@/components/landing/breadcrumbs";
-import { Badge, MonoMeta } from "@openzync/design-system";
+import { BlogList, type BlogListItem } from "@/components/landing/blog-list";
+import { MonoMeta } from "@openzync/design-system";
 import { getAllBlogPosts } from "@/lib/blog";
+import { buildOpenGraph, buildTwitter } from "@/lib/seo";
+
+const blogDescription =
+  "Latest news, engineering deep-dives, tutorials, and community updates from OpenZync.";
 
 export const metadata: Metadata = {
   title: "Blog",
-  description: "Latest news, engineering deep-dives, tutorials, and community updates from OpenZync.",
+  description: blogDescription,
   alternates: { canonical: "/blog" },
+  openGraph: buildOpenGraph({ title: "Blog", description: blogDescription, path: "/blog" }),
+  twitter: buildTwitter({ title: "Blog", description: blogDescription }),
 };
 
 /** ISO date → dotted dateline (2026.10.11), the instrument-log format. */
@@ -23,6 +29,13 @@ function dateline(iso: string): string {
 export default function BlogPage() {
   const posts = getAllBlogPosts();
   const segments = buildBreadcrumbSegments("/blog");
+  const listItems: BlogListItem[] = posts.map((post) => ({
+    slug: post.slug,
+    title: post.title,
+    date: post.date,
+    excerpt: post.excerpt,
+    category: post.category,
+  }));
 
   return (
     <div className="pt-36 pb-20">
@@ -47,35 +60,7 @@ export default function BlogPage() {
             no entries in the log — check back soon
           </p>
         ) : (
-          <ul className="divide-y divide-line border-y border-line">
-            {posts.map((post) => (
-              <li key={post.slug}>
-                <Link
-                  href={`/blog/${post.slug}`}
-                  className="group grid gap-2 py-5 transition-colors hover:bg-surface-800 sm:grid-cols-[6.5rem_1fr] sm:gap-6"
-                >
-                  <span className="font-mono text-xs text-dim sm:pt-1">
-                    {dateline(post.date)}
-                  </span>
-                  <div>
-                    <div className="flex flex-wrap items-center gap-3">
-                    <h2 className="font-display font-medium text-text transition-colors group-hover:text-signal">
-                      {post.title}
-                      </h2>
-                      {post.category && (
-                        <Badge variant="info" size="sm" showDot={false}>
-                          {post.category}
-                        </Badge>
-                      )}
-                    </div>
-                    <span className="mt-1.5 line-clamp-2 block text-sm text-muted">
-                      {post.excerpt}
-                    </span>
-                  </div>
-                </Link>
-              </li>
-            ))}
-          </ul>
+          <BlogList posts={listItems} />
         )}
       </div>
     </div>

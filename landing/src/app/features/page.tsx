@@ -6,6 +6,8 @@ import { DataGrid, MonoMeta, SectionHeader, SectionShell } from "@openzync/desig
 import { siteConfig } from "@/content/site-config";
 import { latestRelease } from "@/content/releases";
 import { CtaSection } from "@/components/landing/cta-section";
+import { TrackedLink } from "@/components/analytics/tracked-link";
+import { buildOpenGraph, buildTwitter } from "@/lib/seo";
 import {
   GitBranch,
   Network,
@@ -33,10 +35,18 @@ for (const f of features) {
 }
 const allTitlesFit = fittedTitles.length === features.length;
 
+const featuresDescription = `${prefix}${fittedTitles.join(", ")}${allTitlesFit ? "" : "…"}${suffix}`;
+
 export const metadata: Metadata = {
   title: "Features",
-  description: `${prefix}${fittedTitles.join(", ")}${allTitlesFit ? "" : "…"}${suffix}`,
+  description: featuresDescription,
   alternates: { canonical: "/features" },
+  openGraph: buildOpenGraph({
+    title: "Features",
+    description: featuresDescription,
+    path: "/features",
+  }),
+  twitter: buildTwitter({ title: "Features", description: featuresDescription }),
 };
 
 const iconMap: Record<string, LucideIcon> = {
@@ -124,18 +134,21 @@ export default function FeaturesPage() {
       <SectionShell divider>
         <div className="flex flex-col gap-8 sm:flex-row sm:items-end sm:justify-between">
           <div className="max-w-2xl">
-            <MonoMeta className="tracking-[0.08em] mb-3 block">02 — ACCESS</MonoMeta>
+            <MonoMeta className="tracking-[0.08em] mb-3 block">ACCESS</MonoMeta>
             <h2 className="font-display text-2xl font-medium text-text md:text-3xl">
               Run it against your own agents.
             </h2>
           </div>
           <div className="flex flex-wrap items-center gap-x-8 gap-y-4">
-            <a
+            <TrackedLink
               href="https://docs.openzync.tech/en/latest/guides/quickstart.html"
+              ctaName="features_get_started"
+              ctaLocation="features-page"
+              docPath="/guides/quickstart.html"
               className="font-mono text-sm text-signal transition-colors hover:text-signal-dim"
             >
               Self-host in 60s <span aria-hidden="true">→</span>
-            </a>
+            </TrackedLink>
             <a
               href="https://github.com/openzync/openzync-core/releases"
               target="_blank"
@@ -145,12 +158,13 @@ export default function FeaturesPage() {
               <GitFork size={14} aria-hidden="true" />
               Download v{latestRelease.version}
             </a>
-            <a
+            <TrackedLink
               href={siteConfig.links.docs}
+              docPath="/"
               className="font-mono text-sm text-muted transition-colors hover:text-text"
             >
               Docs <span aria-hidden="true">→</span>
-            </a>
+            </TrackedLink>
           </div>
         </div>
       </SectionShell>

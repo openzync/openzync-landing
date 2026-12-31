@@ -3,11 +3,20 @@ import Link from "next/link";
 import { Badge, MonoMeta } from "@openzync/design-system";
 import { getAllChangelogEntries } from "@/lib/changelog";
 import { Breadcrumbs, buildBreadcrumbSegments } from "@/components/landing/breadcrumbs";
+import { buildOpenGraph, buildTwitter } from "@/lib/seo";
+
+const changelogDescription = "Latest updates, features, and improvements to OpenZync.";
 
 export const metadata: Metadata = {
   title: "Changelog",
-  description: "Latest updates, features, and improvements to OpenZync.",
+  description: changelogDescription,
   alternates: { canonical: "/changelog" },
+  openGraph: buildOpenGraph({
+    title: "Changelog",
+    description: changelogDescription,
+    path: "/changelog",
+  }),
+  twitter: buildTwitter({ title: "Changelog", description: changelogDescription }),
 };
 
 /** ISO date → dotted dateline (2026.10.11), the instrument-log format. */

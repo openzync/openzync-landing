@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Hero } from "@/components/landing/hero";
 import { CredibilityWall } from "@/components/landing/credibility-wall";
 import { HowItWorks } from "@/components/landing/how-it-works";
@@ -7,6 +8,18 @@ import { TrustBand } from "@/components/landing/trust-band";
 import { CtaSection } from "@/components/landing/cta-section";
 import { JsonLd } from "@/components/json-ld";
 import { siteConfig } from "@/content/site-config";
+import { buildOpenGraph } from "@/lib/seo";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+  // app/opengraph-image.tsx is colocated — omit images so it is not overridden.
+  openGraph: buildOpenGraph({
+    title: `${siteConfig.name} — ${siteConfig.tagline}`,
+    description: siteConfig.description,
+    path: "/",
+    image: null,
+  }),
+};
 
 export default function HomePage() {
   const softwareSchema = {
@@ -14,7 +27,7 @@ export default function HomePage() {
     "@type": "SoftwareApplication",
     name: "OpenZync",
     applicationCategory: "DeveloperApplication",
-    operatingSystem: "Cloud / Self-Hosted",
+    operatingSystem: "Self-Hosted",
     description: siteConfig.description,
     offers: {
       "@type": "Offer",

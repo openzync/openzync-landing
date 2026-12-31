@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { headers } from "next/headers";
 import { Fraunces, IBM_Plex_Sans, IBM_Plex_Mono } from "next/font/google";
 import { ThemeProvider } from "@/components/theme-provider";
 import { Navbar } from "@/components/landing/navbar";
@@ -8,9 +7,41 @@ import { Footer } from "@/components/landing/footer";
 import { GaScript } from "@/components/analytics/google-analytics";
 import { CookieConsent } from "@/components/analytics/cookie-consent";
 import { GeoProvider } from "@/components/analytics/geo-context";
+import { JsonLd } from "@/components/json-ld";
 import { siteConfig } from "@/content/site-config";
-import { isEUCountry } from "@/lib/geo";
+import { EU_COUNTRY_CODES } from "@/lib/geo";
+import { buildOrganizationSchema, buildWebSiteSchema } from "@/lib/seo";
 import "./globals.css";
+
+/**
+ * Consent default runs synchronously in <head> before GA loads. The edge
+ * function sets a non-httpOnly `geo` cookie on this same response and hashes
+ * this inline script into the CSP; missing/XX country is denied (strict).
+ */
+const CONSENT_DEFAULT_SCRIPT = `(function () {
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { window.dataLayer.push(arguments); }
+  var match = document.cookie.match(/(?:^|;\\s*)geo=([^;]+)/);
+  var code = match ? match[1] : "";
+  var eu = ${JSON.stringify(EU_COUNTRY_CODES)};
+  var isEU = !code || code === "XX" || eu.indexOf(code) !== -1;
+  if (isEU) {
+    gtag("consent", "default", {
+      analytics_storage: "denied",
+      ad_storage: "denied",
+      ad_user_data: "denied",
+      ad_personalization: "denied",
+      wait_for_update: 500,
+    });
+  } else {
+    gtag("consent", "default", {
+      analytics_storage: "granted",
+      ad_storage: "granted",
+      ad_user_data: "granted",
+      ad_personalization: "granted",
+    });
+  }
+})();`;
 
 /* Display serif — H1/H2 only. UI — body/controls. Mono — data only. */
 const display = Fraunces({
@@ -42,9 +73,8 @@ export const metadata: Metadata = {
   description: siteConfig.description,
   icons: { icon: "/favicon.svg" },
   metadataBase: new URL(siteConfig.url),
-  alternates: { canonical: "/" },
   verification: {
-    google: process.env.NEXT_PUBLIC_GOOGLE_VERIFICATION ?? "",
+    google: process.env.NEXT_PUBLIC_GOOGLE_VERIFICATION || undefined,
   },
   robots: {
     index: true,
@@ -55,19 +85,14 @@ export const metadata: Metadata = {
       "max-image-preview": "large",
     },
   },
+  // og:image comes from the file-based opengraph-image routes (and each
+  // page's explicit fallback via lib/seo) — never set images here, an
+  // explicit value overrides the colocated file convention.
   openGraph: {
     title: `${siteConfig.name} — ${siteConfig.tagline}`,
     description: siteConfig.description,
     url: siteConfig.url,
     siteName: siteConfig.name,
-    images: [
-      {
-        url: siteConfig.ogImage,
-        width: 1200,
-        height: 630,
-        alt: siteConfig.name,
-      },
-    ],
     locale: "en_US",
     type: "website",
   },
@@ -75,62 +100,33 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: `${siteConfig.name} — ${siteConfig.tagline}`,
     description: siteConfig.description,
-    images: [siteConfig.ogImage],
   },
   other: {
     "theme-color": "#0B0D12",
   },
 };
 
-export default async function RootLayout({
+export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
-  const headersList = await headers();
-  const country = headersList.get("x-country");
-  const eu = isEUCountry(country);
-  const nonce = headersList.get("x-nonce") ?? undefined;
-
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
         <link rel="preconnect" href="https://www.googletagmanager.com" />
         <link rel="preconnect" href="https://www.google-analytics.com" crossOrigin="anonymous" />
-        {/* Consent default must run before gtag initialises. Nonced per
-            request by proxy.ts — no 'unsafe-inline' needed. */}
-        <script
-          nonce={nonce}
-          dangerouslySetInnerHTML={{
-            __html: eu
-              ? `window.dataLayer = window.dataLayer || [];
-function gtag(){dataLayer.push(arguments);}
-gtag('consent', 'default', {
-  analytics_storage: 'denied',
-  ad_storage: 'denied',
-  ad_user_data: 'denied',
-  ad_personalization: 'denied',
-  wait_for_update: 500,
-});`
-              : `window.dataLayer = window.dataLayer || [];
-function gtag(){dataLayer.push(arguments);}
-gtag('consent', 'default', {
-  analytics_storage: 'granted',
-  ad_storage: 'granted',
-  ad_user_data: 'granted',
-  ad_personalization: 'granted',
-});`,
-          }}
-        />
+        <script dangerouslySetInnerHTML={{ __html: CONSENT_DEFAULT_SCRIPT }} />
       </head>
       <body
         className={`${display.variable} ${plexSans.variable} ${plexMono.variable} font-sans antialiased`}
       >
-        <GeoProvider isEU={eu}>
+        <JsonLd data={buildOrganizationSchema()} />
+        <JsonLd data={buildWebSiteSchema()} />
+        <GeoProvider>
           <ThemeProvider
             attribute="class"
             defaultTheme="dark"
             enableSystem={false}
             disableTransitionOnChange
-            nonce={nonce}
           >
             <div className="flex min-h-screen flex-col">
               <AnnouncementBar />

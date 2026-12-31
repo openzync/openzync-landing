@@ -1,9 +1,12 @@
 "use client";
 
 import { useRef, useState, type FormEvent } from "react";
-import { Send } from "lucide-react";
+import { Check, Copy, Send } from "lucide-react";
 import { Button } from "@openzync/design-system";
 import { contactTopics } from "@/content/contact";
+import { trackContactSubmit } from "@/lib/analytics/events";
+
+const CONTACT_EMAIL = "hello@openzync.tech";
 
 // Instrument-panel inputs: 36px height, 6px radius, panel-raised fill,
 // hairline border, signal focus. Error text stays red-only.
@@ -35,6 +38,8 @@ export function ContactForm() {
     message: "",
   });
   const [errors, setErrors] = useState<FormErrors>({});
+  const [submitted, setSubmitted] = useState(false);
+  const [copied, setCopied] = useState(false);
   const nameRef = useRef<HTMLInputElement>(null);
   const emailRef = useRef<HTMLInputElement>(null);
   const messageRef = useRef<HTMLTextAreaElement>(null);
@@ -73,11 +78,43 @@ export function ContactForm() {
       values.message,
     ].join("\n");
 
-    window.location.href = `mailto:hello@openzync.tech?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    trackContactSubmit(values.topic);
+    setSubmitted(true);
+    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  };
+
+  const handleCopyEmail = () => {
+    navigator.clipboard
+      .writeText(CONTACT_EMAIL)
+      .then(() => setCopied(true))
+      .catch((error: unknown) => {
+        console.error("Copy email failed", error);
+        setCopied(false);
+      });
   };
 
   return (
     <form onSubmit={handleSubmit} noValidate className="space-y-4">
+      <div role="status" aria-live="polite">
+        {copied ? (
+          <p className="sr-only">{CONTACT_EMAIL} copied to clipboard.</p>
+        ) : null}
+        {submitted ? (
+          <div className="rounded-md border border-signal-dim bg-panel-raised p-4">
+            <p className="flex items-center gap-2 text-sm font-medium text-text">
+              <Check size={16} className="text-signal" aria-hidden="true" />
+              Message ready — your email app should have opened.
+            </p>
+            <p className="mt-2 text-sm text-muted">
+              If nothing opened, write to{" "}
+              <a href={`mailto:${CONTACT_EMAIL}`} className="text-signal hover:text-signal-dim">
+                {CONTACT_EMAIL}
+              </a>{" "}
+              with your message.
+            </p>
+          </div>
+        ) : null}
+      </div>
       <div>
         <label htmlFor="contact-name" className={labelClass}>
           Name
@@ -174,10 +211,20 @@ export function ContactForm() {
       <Button type="submit" variant="primary" size="md" icon={<Send size={16} />}>
         Send Message
       </Button>
-      <p className="text-xs text-muted">
-        This opens your email app. If it doesn&apos;t, write to hello@openzync.tech
-        directly.
-      </p>
+      <div className="flex flex-wrap items-center gap-3">
+        <p className="text-xs text-muted">
+          This opens your email app. If it doesn&apos;t, write to {CONTACT_EMAIL} directly.
+        </p>
+        <Button
+          type="button"
+          variant="secondary"
+          size="sm"
+          icon={copied ? <Check size={14} /> : <Copy size={14} />}
+          onClick={handleCopyEmail}
+        >
+          {copied ? "Copied" : "Copy email"}
+        </Button>
+      </div>
     </form>
   );
 }

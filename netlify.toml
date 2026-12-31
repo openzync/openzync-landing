@@ -3,11 +3,24 @@
   command = "npm run build"
   publish = ".next"
 
+# ─── Edge function: CSP + geo cookie (see landing/netlify/edge-functions/security.ts) ──
+# Runs in front of HTML responses (path is relative to site root; the file is
+# resolved from base = "landing" → landing/netlify/edge-functions/security.ts).
+[[edge_functions]]
+  path = "/*"
+  function = "security"
+  excludedPath = [
+    "/_next/static/*",
+    "/images/*",
+    "/*opengraph-image*",
+    "/*twitter-image*",
+  ]
+
 # ─── Security headers (all routes) ─────────────────────────────────────────────
-# NOTE: Content-Security-Policy is NOT set here. It is issued per-request by
-# src/proxy.ts with a fresh nonce ('nonce-*' + 'strict-dynamic', no
-# 'unsafe-inline'/'unsafe-eval'). A static CSP here would be enforced IN
-# ADDITION to the proxy one and re-open the inline hole, so keep it out.
+# NOTE: Content-Security-Policy is NOT set here. It is issued per-HTML-response
+# by the `security` edge function above: SHA-256 hashes of every inline script
+# and style (no nonce, no 'unsafe-inline'/'strict-dynamic'). A static CSP here
+# would be enforced in addition, so keep it out.
 [[headers]]
   for = "/*"
   [headers.values]
@@ -30,9 +43,14 @@
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
 
-# ─── OG images (generated fresh, cache 1 day, stale-while-revalidate 1 week) ──
+# ─── OG / Twitter images (file-convention routes: /<route>/opengraph-image) ──
 [[headers]]
-  for = "/og/*"
+  for = "/*opengraph-image*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400, stale-while-revalidate=604800"
+
+[[headers]]
+  for = "/*twitter-image*"
   [headers.values]
     Cache-Control = "public, max-age=86400, stale-while-revalidate=604800"
 

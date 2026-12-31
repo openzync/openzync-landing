@@ -2,11 +2,20 @@ import type { Metadata } from "next";
 import { Breadcrumbs, buildBreadcrumbSegments } from "@/components/landing/breadcrumbs";
 import { CtaSection } from "@/components/landing/cta-section";
 import { LegalSection } from "@/components/landing/legal-section";
+import { buildOpenGraph, buildTwitter } from "@/lib/seo";
+
+const privacyDescription = "OpenZync privacy policy — how we collect, use, and protect your data.";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
-  description: "OpenZync privacy policy — how we collect, use, and protect your data.",
+  description: privacyDescription,
   alternates: { canonical: "/privacy" },
+  openGraph: buildOpenGraph({
+    title: "Privacy Policy",
+    description: privacyDescription,
+    path: "/privacy",
+  }),
+  twitter: buildTwitter({ title: "Privacy Policy", description: privacyDescription }),
 };
 
 /**
@@ -50,13 +59,16 @@ export default function PrivacyPage() {
               </li>
               <li>
                 <strong>Agent Data:</strong> The agent memory data you store through OpenZync
-                is yours: organization LLM keys, webhook signing secrets, and PII fields are
+                is yours: project LLM keys, webhook signing secrets, and PII fields are
                 encrypted with per-endpoint Fernet keys before they reach PostgreSQL
                 &mdash; the database stores ciphertext, not plaintext.
               </li>
               <li>
                 <strong>Cookies:</strong> We use essential cookies for authentication and session
-                management. Analytics cookies are used only with your consent.
+                management. Analytics cookies are used only with your consent. We also set a
+                short-lived <code>geo</code> cookie from your country code (for example
+                <code>US</code> or <code>DE</code>) to decide whether to show the consent banner;
+                it is not sent to analytics.
               </li>
             </ul>
           </LegalSection>

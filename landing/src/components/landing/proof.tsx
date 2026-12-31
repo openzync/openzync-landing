@@ -9,7 +9,7 @@ import {
   StatGrid,
 } from "@openzync/design-system";
 import { caseStudies, allCaseStudiesHref } from "@/content/case-studies";
-import { trackCtaClick } from "@/lib/analytics/events";
+import { trackCtaClick, trackDocClick } from "@/lib/analytics/events";
 
 const FEATURED_SLUGS = ["customer-support", "code-review"];
 
@@ -21,7 +21,7 @@ const featured = FEATURED_SLUGS.map((slug) => {
 
 /**
  * Section 05 — proof: benchmark numbers with real provenance, then two
- * case studies routing to /use-cases.
+ * reference architectures routing to /use-cases.
  */
 export function Proof() {
   return (
@@ -29,7 +29,7 @@ export function Proof() {
       <SectionHeader
         index="PROOF"
         title="Measured, not promised."
-        lede="One disclosed benchmark run, one latency budget, and the surface area underneath them."
+        lede="Two disclosed benchmark runs, one latency budget, and the surface area underneath them."
         action={
           <Link
             href="/blog/openzync-longmemeval-87"
@@ -40,11 +40,17 @@ export function Proof() {
           </Link>
         }
       />
-      <StatGrid cols={4} className="mt-12">
+      <StatGrid cols={5} className="mt-12">
         <StatBlock
           value="87.2%"
           label="LongMemEval-S"
           sub="500 questions · 2026.10"
+          flag
+        />
+        <StatBlock
+          value="94.9%"
+          label="LoCoMo"
+          sub="1,986 questions · 2026.12"
           flag
         />
         <StatBlock value="< 50ms" label="Context retrieval" sub="default stack, p50" />
@@ -59,6 +65,26 @@ export function Proof() {
           sub="OpenAI · Anthropic · Azure · Ollama · compatible"
         />
       </StatGrid>
+      <p className="mt-4 font-mono text-xs text-dim">
+        Evidence:{" "}
+        <Link
+          href="/blog/openzync-locomo-95"
+          onClick={() => trackCtaClick("proof_locomo_methodology", "proof")}
+          className="text-signal transition-colors hover:text-signal-dim"
+        >
+          LoCoMo methodology
+        </Link>{" "}
+        ·{" "}
+        <a
+          href="https://docs.openzync.tech/en/latest/guides/deployment.html#monitoring-setup"
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={() => trackDocClick("/guides/deployment.html")}
+          className="text-signal transition-colors hover:text-signal-dim"
+        >
+          latency measured via Prometheus context-retrieval percentiles
+        </a>
+      </p>
 
       <DataGrid cols={2} className="mt-6">
         {featured.map((cs) => (

@@ -3,11 +3,17 @@
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X, ChevronDown, CirclePlay } from "lucide-react";
-import { cn } from "@openzync/design-system";
+import { Menu, X, ChevronDown, CirclePlay, GitFork, ArrowRight } from "lucide-react";
+import { Button, cn } from "@openzync/design-system";
 import { siteConfig, navItems } from "@/content/site-config";
 import { MegaMenu } from "./mega-menu";
-import { trackCtaClick } from "@/lib/analytics/events";
+import { trackCtaClick, trackDocClick } from "@/lib/analytics/events";
+
+const QUICKSTART_URL = "https://docs.openzync.tech/en/latest/guides/quickstart.html";
+
+function trackNavDoc(href: string) {
+  if (href.includes("docs.openzync.tech")) trackDocClick(href);
+}
 
 /**
  * Landing page navigation bar with mega-menu dropdowns.
@@ -28,8 +34,8 @@ export function Navbar() {
 
   // Announcement-bar offset is a pure CSS var in the class below — the
   // browser re-evaluates `top` natively when `--announcement-height` changes.
-  // (A `style` prop would SSR as a nonce-less style attribute and be dropped
-  // under the CSP style-src — see src/proxy.ts.)
+  // (A `style` prop would SSR as an inline style attribute, which no CSP hash
+  // can cover — see landing/netlify/edge-functions/security.ts.)
 
   // Drawer focus + Escape handling: focus the close button on open, return
   // focus to the hamburger on close, Escape closes from anywhere.
@@ -93,9 +99,19 @@ export function Navbar() {
           />
         </Link>
 
-        {/* Desktop mega-menu + Watch demo */}
+        {/* Desktop mega-menu + GitHub + Watch demo + primary CTA */}
         <div className="ml-auto hidden lg:flex items-center gap-2">
           <MegaMenu items={navItems} />
+          <a
+            href={siteConfig.links.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => trackCtaClick("navbar_github", "navbar")}
+            className="flex items-center gap-2 px-3 py-2 text-sm text-muted transition-colors hover:text-text"
+          >
+            <GitFork size={16} className="text-signal-dim" aria-hidden="true" />
+            GitHub
+          </a>
           <Link
             href="/demo"
             onClick={() => trackCtaClick("navbar_watch_demo", "navbar")}
@@ -103,6 +119,17 @@ export function Navbar() {
           >
             <CirclePlay size={18} className="text-signal-dim" aria-hidden="true" />
             Watch demo
+          </Link>
+          <Link
+            href={QUICKSTART_URL}
+            onClick={() => {
+              trackCtaClick("navbar_get_started", "navbar");
+              trackDocClick("/guides/quickstart.html");
+            }}
+          >
+            <Button variant="primary" size="sm" icon={<ArrowRight size={14} />}>
+              Self-host in 60s
+            </Button>
           </Link>
         </div>
 
@@ -186,6 +213,10 @@ export function Navbar() {
                       <Link
                         key={child.label}
                         href={child.href}
+                        onClick={() => {
+                          trackCtaClick("mobile_nav_link", `mobile-nav:${item.label}`);
+                          trackNavDoc(child.href);
+                        }}
                         className="block px-3 py-2 text-sm text-muted transition-colors hover:text-text hover:bg-surface-800"
                       >
                         {child.label}
@@ -198,6 +229,10 @@ export function Navbar() {
                           <Link
                             key={h.label}
                             href={h.href}
+                            onClick={() => {
+                              trackCtaClick("mobile_nav_highlight", `mobile-nav:${item.label}`);
+                              trackNavDoc(h.href);
+                            }}
                             className="block px-3 py-2 font-mono text-[10px] uppercase tracking-[0.08em] text-signal transition-colors hover:text-signal-dim"
                           >
                             {h.label}
@@ -219,6 +254,26 @@ export function Navbar() {
           >
             <CirclePlay size={16} className="text-signal-dim" aria-hidden="true" />
             Watch demo
+          </Link>
+          <a
+            href={siteConfig.links.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => trackCtaClick("navbar_github", "navbar")}
+            className="flex items-center gap-3 px-3 py-2.5 font-mono text-[11px] uppercase tracking-[0.08em] text-muted transition-colors hover:text-text hover:bg-surface-800"
+          >
+            <GitFork size={16} className="text-signal-dim" aria-hidden="true" />
+            GitHub
+          </a>
+          <Link
+            href={QUICKSTART_URL}
+            onClick={() => {
+              trackCtaClick("navbar_get_started", "navbar");
+              trackDocClick("/guides/quickstart.html");
+            }}
+            className="mt-2 flex items-center justify-center gap-2 border border-line px-3 py-2.5 font-mono text-[11px] uppercase tracking-[0.08em] text-text transition-colors hover:border-signal-dim"
+          >
+            Self-host in 60s <ArrowRight size={14} aria-hidden="true" />
           </Link>
         </nav>
       </div>

@@ -58,7 +58,7 @@ const CAPABILITIES: Capability[] = [
   {
     title: "RBAC and audit log",
     description:
-      "Organization-scoped roles and permissions enforced server-side, JWT and API-key auth on every route, and an append-only audit log of administrative activity.",
+      "Project-scoped roles and permissions enforced server-side, JWT and API-key auth on every route, and an append-only audit log of administrative activity.",
     meta: "security",
     icon: ShieldCheck,
   },

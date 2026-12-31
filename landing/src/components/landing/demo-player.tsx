@@ -7,6 +7,7 @@ import {
   VIDEO_BASE_URL,
   demoVideos,
 } from "@/content/demo-videos";
+import { trackDemoPlay } from "@/lib/analytics/events";
 
 const defaultVideo =
   demoVideos.find((video) => video.id === DEFAULT_DEMO_VIDEO_ID) ??
@@ -72,6 +73,7 @@ export function DemoPlayer() {
 
   const handleSelect = (id: string) => {
     if (id === activeId) return;
+    trackDemoPlay(id);
     pendingPlayRef.current = true;
     setActiveId(id);
     featuredRef.current?.scrollIntoView?.({ behavior: "smooth", block: "start" });

@@ -55,9 +55,9 @@ export function TableOfContents({
   return (
     <nav aria-label="On this page">
       {showLabel && (
-        <h4 className="mb-3 font-mono text-[0.68rem] uppercase tracking-[0.06em] text-dim">
+        <p className="mb-3 font-mono text-[0.68rem] uppercase tracking-[0.06em] text-dim">
           On this page
-        </h4>
+        </p>
       )}
       <ul className="border-l border-line">
         {headings.map((h) => {

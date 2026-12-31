@@ -20,7 +20,7 @@
 .logo-wall-track {
   display: flex;
   width: max-content;
-  animation: marquee-scroll var(--marquee-duration, 32s) linear infinite;
+  animation: marquee-scroll 36s linear infinite;
 }
 
 .logo-wall-viewport:hover .logo-wall-track,

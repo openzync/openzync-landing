@@ -9,7 +9,6 @@ export interface LogoWallItem {
 
 export interface LogoWallProps {
   items: LogoWallItem[];
-  speed?: number;
   className?: string;
 }
 
@@ -37,13 +36,11 @@ function renderItem(item: LogoWallItem) {
   );
 }
 
-export function LogoWall({ items, speed = 32, className }: LogoWallProps) {
+export function LogoWall({ items, className }: LogoWallProps) {
   return (
     <div className={cn("logo-wall-viewport", className)}>
-      <div
-        className="logo-wall-track"
-        style={{ "--marquee-duration": `${speed}s` } as React.CSSProperties}
-      >
+      {/* Duration lives in marquee.css (36s) — an inline style attribute cannot be CSP-hashed. */}
+      <div className="logo-wall-track">
         <div className="logo-wall-group">
           {items.map((item) => (
             <span key={item.name}>{renderItem(item)}</span>

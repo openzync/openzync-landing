@@ -15,7 +15,7 @@ const AUDIENCE_BODIES: Record<string, string> = {
   developers:
     "Typed Python SDK, REST API, and an MCP server. Bring your own graph backend — PostgreSQL, FalkorDB, or SurrealDB.",
   "tech-leads":
-    "JWT and API-key auth, org-scoped RBAC, an append-only audit log, and Prometheus metrics. Helm chart included.",
+    "JWT and API-key auth, project-scoped RBAC, an append-only audit log, and Prometheus metrics. Helm chart included.",
   product:
     "Ship agent behaviour, not database drivers. Every session auditable, every retrieval observable.",
 };
@@ -30,13 +30,13 @@ const TRUST_ITEMS = [
   {
     label: "Auth",
     detail:
-      "JWT and API-key authentication on every route. Keys are scoped to an organization.",
+      "JWT and API-key authentication on every route. Keys are scoped to a project.",
     mono: "jwt + api-key",
   },
   {
     label: "Access",
     detail:
-      "Organization-scoped roles and permissions, enforced server-side on every endpoint.",
+      "Project-scoped roles and permissions, enforced server-side on every endpoint.",
     mono: "rbac",
   },
   {
@@ -64,7 +64,7 @@ export function TrustBand() {
         <SectionHeader
           index="SECURITY"
           title="Self-host in minutes. Your data never leaves."
-          lede="Env vars hold every runtime secret, encrypted at rest with Fernet. Auth is JWT or API key with org-scoped RBAC. Every administrative action lands in the audit log."
+          lede="Env vars hold every runtime secret, encrypted at rest with Fernet. Auth is JWT or API key with project-scoped RBAC. Every administrative action lands in the audit log."
           action={
             <Link
               href="/security"

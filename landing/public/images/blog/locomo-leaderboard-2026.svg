@@ -5,7 +5,7 @@
   <text x="48" y="46" fill="#D0D7E0" font-family="Inter, system-ui, sans-serif" font-size="17" font-weight="600">locomo, 2026 — the band</text>
   <text x="48" y="68" fill="#8A99AB" font-family="Inter, system-ui, sans-serif" font-size="12">sorted by published score · reader/judge stack noted per row · every number is stack-specific</text>
 
-  <!-- bars: x0=340, 100% = 720px; rows y from 96, spacing 36, bar height 22 -->
+  <!-- bars: x0=340, 100% = 720px; rows y from 96, spacing 40, bar height 22 -->
   <!-- ByteRover 96.1 -->
   <rect x="340" y="96"  width="692" height="22" rx="4" fill="#2E3A4E"/>
   <text x="48"  y="112" fill="#A8B5C5" font-family="Inter, system-ui, sans-serif" font-size="12">ByteRover · judge Gemini 3 Flash</text>
@@ -13,61 +13,61 @@
   <text x="1185" y="112" fill="#F2F2F2" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="end">96.1</text>
 
   <!-- OpenZync highlighted -->
-  <rect x="340" y="132" width="683" height="22" rx="4" fill="#4A7FC7"/>
-  <text x="48"  y="148" fill="#F2F2F2" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600">OpenZync · retrieval-judged Nemotron</text>
-  <text x="48"  y="166" fill="#7A9BC4" font-family="Inter, system-ui, sans-serif" font-size="10">no answer LLM, no reranker · this post · all 1,986 incl. adversarial · 93.6% non-adversarial</text>
-  <text x="1185" y="148" fill="#F2F2F2" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="end">94.9</text>
+  <rect x="340" y="136" width="683" height="22" rx="4" fill="#4A7FC7"/>
+  <text x="48"  y="152" fill="#F2F2F2" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600">OpenZync · retrieval-judged Nemotron</text>
+  <text x="48"  y="170" fill="#7A9BC4" font-family="Inter, system-ui, sans-serif" font-size="10">no answer LLM, no reranker · this post · all 1,986 incl. adversarial · 93.6% non-adversarial</text>
+  <text x="1185" y="152" fill="#F2F2F2" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="end">94.9</text>
 
   <!-- Zep 94.7 -->
-  <rect x="340" y="168" width="682" height="22" rx="4" fill="#2E3A4E"/>
-  <text x="48"  y="184" fill="#A8B5C5" font-family="Inter, system-ui, sans-serif" font-size="12">Zep · gpt-5.4 reader and judge</text>
-  <text x="48"  y="202" fill="#7A9BC4" font-family="Inter, system-ui, sans-serif" font-size="10">multi-scope retrieval · self-reported Jun 2026 · 1,459/1,540 non-adversarial · above the ceiling</text>
-  <text x="1185" y="184" fill="#F2F2F2" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="end">94.7</text>
+  <rect x="340" y="176" width="682" height="22" rx="4" fill="#2E3A4E"/>
+  <text x="48"  y="192" fill="#A8B5C5" font-family="Inter, system-ui, sans-serif" font-size="12">Zep · gpt-5.4 reader and judge</text>
+  <text x="48"  y="210" fill="#7A9BC4" font-family="Inter, system-ui, sans-serif" font-size="10">multi-scope retrieval · self-reported Jun 2026 · 1,459/1,540 non-adversarial · above the ceiling</text>
+  <text x="1185" y="192" fill="#F2F2F2" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="end">94.7</text>
 
   <!-- EverOS 94.42 -->
-  <rect x="340" y="204" width="680" height="22" rx="4" fill="#2E3A4E"/>
-  <text x="48"  y="220" fill="#A8B5C5" font-family="Inter, system-ui, sans-serif" font-size="12">EverOS · GPT-4.1-mini / GPT-4o-mini</text>
-  <text x="48"  y="238" fill="#7A9BC4" font-family="Inter, system-ui, sans-serif" font-size="10">self-reported Sep 2026 · above the audit ceiling</text>
-  <text x="1185" y="220" fill="#F2F2F2" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="end">94.42</text>
+  <rect x="340" y="216" width="680" height="22" rx="4" fill="#2E3A4E"/>
+  <text x="48"  y="232" fill="#A8B5C5" font-family="Inter, system-ui, sans-serif" font-size="12">EverOS · GPT-4.1-mini / GPT-4o-mini</text>
+  <text x="48"  y="250" fill="#7A9BC4" font-family="Inter, system-ui, sans-serif" font-size="10">self-reported Sep 2026 · above the audit ceiling</text>
+  <text x="1185" y="232" fill="#F2F2F2" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="end">94.42</text>
 
   <!-- MemoryLake 94.03 -->
-  <rect x="340" y="240" width="677" height="22" rx="4" fill="#2E3A4E"/>
-  <text x="48"  y="256" fill="#A8B5C5" font-family="Inter, system-ui, sans-serif" font-size="12">MemoryLake · judge GPT-4</text>
-  <text x="48"  y="274" fill="#7A9BC4" font-family="Inter, system-ui, sans-serif" font-size="10">answer model not stated · self-reported Nov 2026 · OmniMemEval re-ran it at 72.49 · above the ceiling</text>
-  <text x="1185" y="256" fill="#F2F2F2" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="end">94.03</text>
+  <rect x="340" y="256" width="677" height="22" rx="4" fill="#2E3A4E"/>
+  <text x="48"  y="272" fill="#A8B5C5" font-family="Inter, system-ui, sans-serif" font-size="12">MemoryLake · judge GPT-4</text>
+  <text x="48"  y="290" fill="#7A9BC4" font-family="Inter, system-ui, sans-serif" font-size="10">answer model not stated · self-reported Nov 2026 · OmniMemEval re-ran it at 72.49 · above the ceiling</text>
+  <text x="1185" y="272" fill="#F2F2F2" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="end">94.03</text>
 
   <!-- Supermemory 93.0 -->
-  <rect x="340" y="276" width="670" height="22" rx="4" fill="#2E3A4E"/>
-  <text x="48"  y="292" fill="#A8B5C5" font-family="Inter, system-ui, sans-serif" font-size="12">Supermemory · Claude Sonnet 5.5</text>
-  <text x="48"  y="310" fill="#7A9BC4" font-family="Inter, system-ui, sans-serif" font-size="10">judge not stated · vendor-reported · subset not stated</text>
-  <text x="1185" y="292" fill="#F2F2F2" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="end">93.0</text>
+  <rect x="340" y="296" width="670" height="22" rx="4" fill="#2E3A4E"/>
+  <text x="48"  y="312" fill="#A8B5C5" font-family="Inter, system-ui, sans-serif" font-size="12">Supermemory · Claude Sonnet 5.5</text>
+  <text x="48"  y="330" fill="#7A9BC4" font-family="Inter, system-ui, sans-serif" font-size="10">judge not stated · vendor-reported · subset not stated</text>
+  <text x="1185" y="312" fill="#F2F2F2" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="end">93.0</text>
 
   <!-- Full context (reference) 92.62 -->
-  <rect x="340" y="312" width="667" height="22" rx="4" fill="#2E3A4E"/>
-  <text x="48"  y="328" fill="#A8B5C5" font-family="Inter, system-ui, sans-serif" font-size="12">Full context · no memory system (reference)</text>
-  <text x="48"  y="346" fill="#7A9BC4" font-family="Inter, system-ui, sans-serif" font-size="10">gpt-4.1-mini + CoT, judge gpt-4o-mini · independent, Feb 2026 · 1,540 non-adversarial</text>
-  <text x="1185" y="328" fill="#F2F2F2" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="end">92.62</text>
+  <rect x="340" y="336" width="667" height="22" rx="4" fill="#2E3A4E"/>
+  <text x="48"  y="352" fill="#A8B5C5" font-family="Inter, system-ui, sans-serif" font-size="12">Full context · no memory system (reference)</text>
+  <text x="48"  y="370" fill="#7A9BC4" font-family="Inter, system-ui, sans-serif" font-size="10">gpt-4.1-mini + CoT, judge gpt-4o-mini · independent, Feb 2026 · 1,540 non-adversarial</text>
+  <text x="1185" y="352" fill="#F2F2F2" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="end">92.62</text>
 
   <!-- Mem0 92.5 -->
-  <rect x="340" y="348" width="666" height="22" rx="4" fill="#2E3A4E"/>
-  <text x="48"  y="364" fill="#A8B5C5" font-family="Inter, system-ui, sans-serif" font-size="12">Mem0 · gpt-4o reader and judge</text>
-  <text x="48"  y="382" fill="#7A9BC4" font-family="Inter, system-ui, sans-serif" font-size="10">top-200 retrieval (~6,956 tokens/query) · self-reported Apr 2026 · 1,540 non-adversarial</text>
-  <text x="1185" y="364" fill="#F2F2F2" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="end">92.5</text>
+  <rect x="340" y="376" width="666" height="22" rx="4" fill="#2E3A4E"/>
+  <text x="48"  y="392" fill="#A8B5C5" font-family="Inter, system-ui, sans-serif" font-size="12">Mem0 · gpt-4o reader and judge</text>
+  <text x="48"  y="410" fill="#7A9BC4" font-family="Inter, system-ui, sans-serif" font-size="10">top-200 retrieval (~6,956 tokens/query) · self-reported Apr 2026 · 1,540 non-adversarial</text>
+  <text x="1185" y="392" fill="#F2F2F2" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="end">92.5</text>
 
   <!-- Hindsight 92.01 -->
-  <rect x="340" y="384" width="662" height="22" rx="4" fill="#2E3A4E"/>
-  <text x="48"  y="400" fill="#A8B5C5" font-family="Inter, system-ui, sans-serif" font-size="12">Hindsight · models not disclosed</text>
-  <text x="48"  y="418" fill="#7A9BC4" font-family="Inter, system-ui, sans-serif" font-size="10">self-reported Nov 2026 · subset not stated</text>
-  <text x="1185" y="400" fill="#F2F2F2" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="end">92.01</text>
+  <rect x="340" y="416" width="662" height="22" rx="4" fill="#2E3A4E"/>
+  <text x="48"  y="432" fill="#A8B5C5" font-family="Inter, system-ui, sans-serif" font-size="12">Hindsight · models not disclosed</text>
+  <text x="48"  y="450" fill="#7A9BC4" font-family="Inter, system-ui, sans-serif" font-size="10">self-reported Nov 2026 · subset not stated</text>
+  <text x="1185" y="432" fill="#F2F2F2" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="end">92.01</text>
 
   <!-- Honcho 89.9 -->
-  <rect x="340" y="420" width="647" height="22" rx="4" fill="#2E3A4E"/>
-  <text x="48"  y="436" fill="#A8B5C5" font-family="Inter, system-ui, sans-serif" font-size="12">Honcho · Claude Haiku 4.5</text>
-  <text x="48"  y="454" fill="#7A9BC4" font-family="Inter, system-ui, sans-serif" font-size="10">judge not stated · self-reported Dec 2025 · subset not stated</text>
-  <text x="1185" y="436" fill="#F2F2F2" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="end">89.9</text>
+  <rect x="340" y="456" width="647" height="22" rx="4" fill="#2E3A4E"/>
+  <text x="48"  y="472" fill="#A8B5C5" font-family="Inter, system-ui, sans-serif" font-size="12">Honcho · Claude Haiku 4.5</text>
+  <text x="48"  y="490" fill="#7A9BC4" font-family="Inter, system-ui, sans-serif" font-size="10">judge not stated · self-reported Dec 2025 · subset not stated</text>
+  <text x="1185" y="472" fill="#F2F2F2" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="end">89.9</text>
 
   <!-- audit ceiling dashed line at 93.5% (x0=340, 100% = 720px), drawn on top of bars -->
-  <line x1="1014" y1="84" x2="1014" y2="516" stroke="#A8B5C5" stroke-width="1.5" stroke-dasharray="6 5"/>
+  <line x1="1014" y1="84" x2="1014" y2="510" stroke="#A8B5C5" stroke-width="1.5" stroke-dasharray="6 5"/>
   <text x="1006" y="80" fill="#A8B5C5" font-family="Inter, system-ui, sans-serif" font-size="11" text-anchor="end">audit ceiling 93.57 — original-key errors cap fair scores</text>
 
   <!-- bottom caption -->

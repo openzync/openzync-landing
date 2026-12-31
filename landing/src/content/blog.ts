@@ -18,7 +18,7 @@ export interface BlogPost {
   keywords?: string[];
   /** Frontmatter `updated` date; falls back to date for dateModified. */
   updated?: string;
-  /** Per-post OG/JSON-LD image path; falls back to siteConfig.ogImage. */
+  /** Per-post image used for JSON-LD; falls back to DEFAULT_OG_IMAGE. */
   image?: string;
 }
 

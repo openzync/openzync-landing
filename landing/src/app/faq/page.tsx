@@ -4,13 +4,18 @@ import { Accordion } from "@/components/landing/accordion";
 import { faqItems } from "@/content/faq";
 import { CtaSection } from "@/components/landing/cta-section";
 import { JsonLd } from "@/components/json-ld";
-import { buildFaqPageSchema } from "@/lib/seo";
+import { buildFaqPageSchema, buildOpenGraph, buildTwitter } from "@/lib/seo";
 import { MonoMeta } from "@openzync/design-system";
+
+const faqDescription =
+  "Frequently asked questions about OpenZync's persistent agent memory infrastructure.";
 
 export const metadata: Metadata = {
   title: "FAQ",
-  description: "Frequently asked questions about OpenZync's persistent agent memory infrastructure.",
+  description: faqDescription,
   alternates: { canonical: "/faq" },
+  openGraph: buildOpenGraph({ title: "FAQ", description: faqDescription, path: "/faq" }),
+  twitter: buildTwitter({ title: "FAQ", description: faqDescription }),
 };
 
 const PAGE_DATELINE = "REFERENCE — FAQ";

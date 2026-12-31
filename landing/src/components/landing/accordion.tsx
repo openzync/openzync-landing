@@ -1,13 +1,15 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { ChevronDown } from "lucide-react";
 import { cn } from "@openzync/design-system";
-import { trackEvent } from "@/lib/analytics/events";
+import { trackDocClick, trackEvent } from "@/lib/analytics/events";
 
 interface AccordionItem {
   question: string;
   answer: string;
+  links?: { label: string; href: string }[];
 }
 
 interface AccordionProps {
@@ -74,6 +76,27 @@ export function Accordion({ items, onToggle }: AccordionProps) {
                 <p className="text-sm leading-relaxed text-muted">
                   {item.answer}
                 </p>
+                {item.links && item.links.length > 0 && (
+                  <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-1">
+                    {item.links.map((link) => (
+                      <li key={link.href}>
+                        <Link
+                          href={link.href}
+                          target={link.href.startsWith("http") ? "_blank" : undefined}
+                          rel={link.href.startsWith("http") ? "noopener noreferrer" : undefined}
+                          onClick={() => {
+                            if (link.href.includes("docs.openzync.tech")) {
+                              trackDocClick(link.href);
+                            }
+                          }}
+                          className="font-mono text-xs text-signal transition-colors hover:text-signal-dim"
+                        >
+                          {link.label} <span aria-hidden="true">→</span>
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </div>
             )}
           </div>

@@ -38,7 +38,17 @@ export function CookieConsent() {
   const [state, setState] = useState<ConsentState>("loading");
 
   useEffect(() => {
-    setState(readConsent());
+    const stored = readConsent();
+    setState(stored);
+    // Restore a prior choice for the current page's GA instance: the head
+    // default script cannot read localStorage (EU defaults to denied).
+    if (stored === "accepted") {
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      (window as any).gtag?.("consent", "update", { analytics_storage: "granted" });
+    } else if (stored === "rejected") {
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      (window as any).gtag?.("consent", "update", { analytics_storage: "denied" });
+    }
   }, []);
 
   const handleAccept = () => {
@@ -55,6 +65,8 @@ export function CookieConsent() {
     setState("rejected");
   };
 
+  // Non-EU visitors never see the banner: the static consent-default script
+  // grants analytics_storage based on the same `geo` cookie.
   if (!isEU || state !== "show") return null;
 
   return (

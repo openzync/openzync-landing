@@ -6,15 +6,23 @@ import { ChevronDown } from "lucide-react";
 import { XLogoIcon, LinkedInIcon } from "@/components/landing/brand-icons";
 import { TableOfContents } from "@/components/landing/table-of-contents";
 import { getBlogPost, getAllBlogPosts } from "@/lib/blog";
-import { Breadcrumbs, buildBreadcrumbSegments } from "@/components/landing/breadcrumbs";
+import { Breadcrumbs } from "@/components/landing/breadcrumbs";
 import { JsonLd } from "@/components/json-ld";
+import { TrackedLink } from "@/components/analytics/tracked-link";
 import { siteConfig } from "@/content/site-config";
+import {
+  DEFAULT_OG_IMAGE,
+  buildOpenGraph,
+  buildTwitter,
+} from "@/lib/seo";
 
 const shareUrl = siteConfig.url;
 
 interface Props {
   params: Promise<{ slug: string }>;
 }
+
+export const dynamicParams = false;
 
 /** ISO date → dotted dateline (2026.10.11), the instrument-log format. */
 function dateline(iso: string): string {
@@ -37,36 +45,25 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // Prefer explicit SEO fields; fall back to H1 title + excerpt.
   const title = post.seoTitle ?? post.title;
   const description = post.seoDescription ?? post.excerpt;
-  const image = post.image ?? siteConfig.ogImage;
 
   return {
     title,
     description,
-    keywords: post.keywords,
     authors: [{ name: post.author }],
     alternates: { canonical: `/blog/${slug}` },
-    openGraph: {
+    // Colocated opengraph-image.tsx renders the per-post card; omitting
+    // images keeps it from being overridden.
+    openGraph: buildOpenGraph({
       title,
       description,
+      path: `/blog/${slug}`,
       type: "article",
+      image: null,
       publishedTime: post.date,
       modifiedTime: post.updated ?? post.date,
       authors: [post.author],
-      images: [
-        {
-          url: image,
-          width: 1200,
-          height: 630,
-          alt: title,
-        },
-      ],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title,
-      description,
-      images: [image],
-    },
+    }),
+    twitter: buildTwitter({ title, description }),
   };
 }
 
@@ -75,7 +72,10 @@ export default async function BlogPostPage({ params }: Props) {
   const post = await getBlogPost(slug);
   if (!post) notFound();
 
-  const segments = buildBreadcrumbSegments(`/blog/${slug}`);
+  const segments = [
+    { label: "Blog", href: "/blog" },
+    { label: post.title, href: `/blog/${slug}` },
+  ];
 
   // Log-ordered siblings: newest first, so the previous entry is newer.
   const allPosts = getAllBlogPosts();
@@ -87,7 +87,7 @@ export default async function BlogPostPage({ params }: Props) {
       : null;
 
   const canonicalUrl = `${siteConfig.url}/blog/${slug}`;
-  const postImage = post.image ?? siteConfig.ogImage;
+  const postImage = post.image ?? DEFAULT_OG_IMAGE;
   const absoluteImage = postImage.startsWith("http")
     ? postImage
     : `${siteConfig.url}${postImage}`;
@@ -100,8 +100,16 @@ export default async function BlogPostPage({ params }: Props) {
     datePublished: post.date,
     dateModified: post.updated ?? post.date,
     author: {
-      "@type": "Person",
-      name: post.author,
+      "@type": "Organization",
+      name: siteConfig.name,
+    },
+    publisher: {
+      "@type": "Organization",
+      name: siteConfig.name,
+      logo: {
+        "@type": "ImageObject",
+        url: `${siteConfig.url}/images/openzync-logo-dark.svg`,
+      },
     },
     mainEntityOfPage: {
       "@type": "WebPage",
@@ -185,6 +193,43 @@ export default async function BlogPostPage({ params }: Props) {
             <article className="prose-custom">
               {post.MDXContent}
             </article>
+
+            {/* Quiet conversion path — features, reference architectures, docs */}
+            <aside
+              aria-label="Explore OpenZync"
+              className="mt-14 rounded-xl border border-line bg-surface-900 p-6"
+            >
+              <MonoMeta className="mb-3 block">EXPLORE</MonoMeta>
+              <p className="text-sm text-muted">
+                OpenZync is an open-source temporal knowledge graph for AI agent
+                memory. See how the pieces fit, or start building.
+              </p>
+              <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2">
+                <TrackedLink
+                  href="/features"
+                  ctaName="blog_footer_features"
+                  ctaLocation="blog-post"
+                  className="font-mono text-sm text-signal transition-colors hover:text-signal-dim"
+                >
+                  Features <span aria-hidden="true">→</span>
+                </TrackedLink>
+                <TrackedLink
+                  href="/use-cases"
+                  ctaName="blog_footer_use_cases"
+                  ctaLocation="blog-post"
+                  className="font-mono text-sm text-signal transition-colors hover:text-signal-dim"
+                >
+                  Use cases <span aria-hidden="true">→</span>
+                </TrackedLink>
+                <TrackedLink
+                  href={siteConfig.links.docs}
+                  docPath="/"
+                  className="font-mono text-sm text-muted transition-colors hover:text-text"
+                >
+                  Docs <span aria-hidden="true">→</span>
+                </TrackedLink>
+              </div>
+            </aside>
 
             {/* Log navigation — newer / older entries */}
             <nav

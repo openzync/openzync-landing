@@ -6,6 +6,7 @@ import { siteConfig } from "@/content/site-config";
 export const metadata: Metadata = {
   title: "Page Not Found",
   description: "The page you're looking for doesn't exist.",
+  robots: { index: false },
 };
 
 /**

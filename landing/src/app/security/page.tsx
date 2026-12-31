@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import {
   Badge,
   MonoMeta,
@@ -11,13 +10,22 @@ import {
 import { CtaSection } from "@/components/landing/cta-section";
 import { Breadcrumbs, buildBreadcrumbSegments } from "@/components/landing/breadcrumbs";
 import { siteConfig } from "@/content/site-config";
-import { trackCtaClick } from "@/lib/analytics/events";
+import { TrackedLink } from "@/components/analytics/tracked-link";
+import { buildOpenGraph, buildTwitter } from "@/lib/seo";
+
+const securityDescription =
+  "OpenZync security posture — env-based secrets with Fernet encryption, JWT and API-key auth, project-scoped RBAC, an immutable audit log, and self-hosting on your own infrastructure.";
 
 export const metadata: Metadata = {
   title: "Security",
-  description:
-    "OpenZync security posture — env-based secrets with Fernet encryption, JWT and API-key auth, project-scoped RBAC, an immutable audit log, and self-hosting on your own infrastructure.",
+  description: securityDescription,
   alternates: { canonical: "/security" },
+  openGraph: buildOpenGraph({
+    title: "Security",
+    description: securityDescription,
+    path: "/security",
+  }),
+  twitter: buildTwitter({ title: "Security", description: securityDescription }),
 };
 
 /**
@@ -35,7 +43,7 @@ const CONTROLS = [
   {
     label: "Encryption",
     detail:
-      "Organization LLM keys, webhook signing secrets, and PII fields are encrypted with per-endpoint Fernet keys before they reach PostgreSQL — the database stores ciphertext, not plaintext.",
+      "Project LLM keys, webhook signing secrets, and PII fields are encrypted with per-endpoint Fernet keys before they reach PostgreSQL — the database stores ciphertext, not plaintext.",
     mono: "fernet",
   },
   {
@@ -47,7 +55,7 @@ const CONTROLS = [
   {
     label: "Authorization",
     detail:
-      "Every API key is scoped to exactly one project. Users carry an org role plus explicit permission strings, checked server-side on every route — never client-side.",
+      "Every API key is scoped to exactly one project. Users carry explicit permission strings checked server-side on every route — never client-side.",
     mono: "project-scoped rbac",
   },
   {
@@ -59,7 +67,7 @@ const CONTROLS = [
   {
     label: "Rate limiting",
     detail:
-      "Sliding-window limits per IP for public routes and per organization for authenticated API traffic. Login and signup endpoints are throttled per email and per IP.",
+      "Sliding-window limits per IP for public routes and per project for authenticated API traffic. Login and signup endpoints are throttled per email and per IP.",
     mono: "redis",
   },
   {
@@ -211,13 +219,14 @@ export default function SecurityPage() {
             Certification is not claimed; the controls listed above are what ships today.
           </span>
         </div>
-        <Link
+        <TrackedLink
           href={siteConfig.links.github}
-          onClick={() => trackCtaClick("security_view_source", "security-page")}
+          ctaName="security_view_source"
+          ctaLocation="security-page"
           className="mt-8 inline-flex font-mono text-sm text-signal transition-colors hover:text-signal-dim"
         >
           Read the source on GitHub <span aria-hidden="true">→</span>
-        </Link>
+        </TrackedLink>
       </SectionShell>
 
       <CtaSection />

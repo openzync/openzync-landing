@@ -2,9 +2,15 @@
 // OpenZync Landing — FAQ Data
 // ═══════════════════════════════════════════════════════════════════════════════
 
+export interface FaqLink {
+  label: string;
+  href: string;
+}
+
 export interface FaqItem {
   question: string;
   answer: string;
+  links?: FaqLink[];
 }
 
 export const faqItems: FaqItem[] = [
@@ -21,12 +27,18 @@ export const faqItems: FaqItem[] = [
   {
     question: "Can I attach files to memory?",
     answer:
-      "Yes. Files attach to session ingestion as blobs — per-blob size is org-configurable with a 50MB default, while message text is capped at 64KB. Up to 10 blobs per message and 50 per request. Each blob is stored S3-backed and referenced by messages via blob_id, and extracted content feeds the fact store, where later corrections supersede earlier facts.",
+      "Yes. Files attach to session ingestion as blobs — per-blob size is configurable per project with a 50MB default, while message text is capped at 64KB. Up to 10 blobs per message and 50 per request. Each blob is stored S3-backed and referenced by messages via blob_id, and extracted content feeds the fact store, where later corrections supersede earlier facts.",
   },
   {
     question: "What graph backends does OpenZync support?",
     answer:
       "OpenZync supports PostgreSQL (built-in, no external graph DB required), FalkorDB, and SurrealDB. The backend is swappable via configuration — your agent memory isn't locked into any single vendor.",
+    links: [
+      {
+        label: "Graph backend abstractions",
+        href: "https://docs.openzync.tech/en/latest/domains/graph_backends.html",
+      },
+    ],
   },
   {
     question: "Which LLM providers can I use with OpenZync?",
@@ -57,6 +69,61 @@ export const faqItems: FaqItem[] = [
     question: "Can I self-host OpenZync?",
     answer:
       "Yes. OpenZync is designed for self-hosting from day one. You can deploy it on your own infrastructure using Docker Compose or Kubernetes (Helm charts provided). We provide Docker images, Helm charts, and reference infrastructure configs for production deployments.",
+    links: [
+      {
+        label: "Deployment guide",
+        href: "https://docs.openzync.tech/en/latest/guides/deployment.html",
+      },
+      {
+        label: "Quickstart",
+        href: "https://docs.openzync.tech/en/latest/guides/quickstart.html",
+      },
+    ],
+  },
+  {
+    question: "Is there a hosted or cloud version of OpenZync?",
+    answer:
+      "No. There is no hosted, managed, or cloud product. OpenZync is self-hosted only: run the AGPLv3 core on your own infrastructure with Docker Compose or Helm. Self-hosting is free, and no commercial license or SaaS exception is offered.",
+    links: [
+      {
+        label: "Deployment guide",
+        href: "https://docs.openzync.tech/en/latest/guides/deployment.html",
+      },
+    ],
+  },
+  {
+    question: "How does OpenZync compare to alternatives?",
+    answer:
+      "OpenZync differs from vector stores and hosted memory APIs in three ways: it is a temporal knowledge graph where corrections supersede earlier facts instead of appending, it is fully open source and self-hosted (no cloud product), and its graph backend is swappable between PostgreSQL, FalkorDB, and SurrealDB. If you need a managed service, OpenZync is not that product.",
+    links: [
+      {
+        label: "Architecture overview",
+        href: "https://docs.openzync.tech/en/latest/guides/overview.html",
+      },
+      {
+        label: "Graph backend abstractions",
+        href: "https://docs.openzync.tech/en/latest/domains/graph_backends.html",
+      },
+    ],
+  },
+  {
+    question: "What latency and benchmark evidence does OpenZync publish?",
+    answer:
+      "Two benchmark runs are published with their harnesses: 87.2% on LongMemEval-S (500 questions) and 94.9% on LoCoMo (1,986 questions). Retrieval latency is claimed at under 50ms p50 on the default stack; the bundled Prometheus/Grafana dashboard measures p50/p95/p99 context-retrieval latency on your own deployment, so you can verify it on your hardware.",
+    links: [
+      {
+        label: "LongMemEval-S methodology",
+        href: "/blog/openzync-longmemeval-87",
+      },
+      {
+        label: "LoCoMo methodology",
+        href: "/blog/openzync-locomo-95",
+      },
+      {
+        label: "Latency metrics (deployment guide)",
+        href: "https://docs.openzync.tech/en/latest/guides/deployment.html",
+      },
+    ],
   },
   {
     question: "How do I migrate from another memory solution?",

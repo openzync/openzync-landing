@@ -4,10 +4,15 @@ import { notFound } from "next/navigation";
 import { Badge, MonoMeta } from "@openzync/design-system";
 import { getChangelogEntry, getAllChangelogEntries } from "@/lib/changelog";
 import { Breadcrumbs } from "@/components/landing/breadcrumbs";
+import { JsonLd } from "@/components/json-ld";
+import { siteConfig } from "@/content/site-config";
+import { DEFAULT_OG_IMAGE, buildOpenGraph, buildTwitter } from "@/lib/seo";
 
 interface Props {
   params: Promise<{ slug: string }>;
 }
+
+export const dynamicParams = false;
 
 /** ISO date → dotted dateline (2026.10.11), the instrument-log format. */
 function dateline(iso: string): string {
@@ -31,6 +36,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: entry.title,
     description: entry.excerpt,
     alternates: { canonical: `/changelog/${slug}` },
+    openGraph: buildOpenGraph({
+      title: entry.title,
+      description: entry.excerpt,
+      path: `/changelog/${slug}`,
+      type: "article",
+      publishedTime: entry.date,
+      modifiedTime: entry.date,
+    }),
+    twitter: buildTwitter({ title: entry.title, description: entry.excerpt }),
   };
 }
 
@@ -49,9 +63,33 @@ export default async function ChangelogEntryPage({ params }: Props) {
     },
   ];
 
+  const canonicalUrl = `${siteConfig.url}/changelog/${slug}`;
+  const articleSchema = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: entry.title,
+    description: entry.excerpt,
+    image: `${siteConfig.url}${DEFAULT_OG_IMAGE}`,
+    datePublished: entry.date,
+    dateModified: entry.date,
+    ...(entry.version ? { version: entry.version } : {}),
+    url: canonicalUrl,
+    mainEntityOfPage: { "@type": "WebPage", "@id": canonicalUrl },
+    author: { "@type": "Organization", name: siteConfig.name },
+    publisher: {
+      "@type": "Organization",
+      name: siteConfig.name,
+      logo: {
+        "@type": "ImageObject",
+        url: `${siteConfig.url}/images/openzync-logo-dark.svg`,
+      },
+    },
+  };
+
   return (
     <div className="pt-36 pb-20">
       <div className="mx-auto max-w-3xl px-6">
+        <JsonLd data={articleSchema} />
         {/* Breadcrumbs (with BreadcrumbList JSON-LD), then the back link */}
         <Breadcrumbs segments={segments} />
 

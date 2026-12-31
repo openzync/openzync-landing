@@ -7,6 +7,7 @@ import { CtaSection } from "@/components/landing/cta-section";
 import { maintainers } from "@/content/contact";
 import { latestRelease } from "@/content/releases";
 import { statsData } from "@/content/stats";
+import { buildOpenGraph, buildTwitter } from "@/lib/seo";
 import {
   DataGrid,
   MonoMeta,
@@ -18,10 +19,15 @@ import {
   type TrustListItem,
 } from "@openzync/design-system";
 
+const aboutDescription =
+  "Learn about OpenZync, the open-source persistent agent memory project maintained by its contributors on GitHub.";
+
 export const metadata: Metadata = {
   title: "About",
-  description: "Learn about OpenZync, the open-source persistent agent memory project maintained by its contributors on GitHub.",
+  description: aboutDescription,
   alternates: { canonical: "/about" },
+  openGraph: buildOpenGraph({ title: "About", description: aboutDescription, path: "/about" }),
+  twitter: buildTwitter({ title: "About", description: aboutDescription }),
 };
 
 const values = [

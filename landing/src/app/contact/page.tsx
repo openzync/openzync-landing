@@ -4,13 +4,23 @@ import { Breadcrumbs, buildBreadcrumbSegments } from "@/components/landing/bread
 import { CtaSection } from "@/components/landing/cta-section";
 import { ContactForm } from "@/components/landing/contact-form";
 import { contactChannels, maintainers } from "@/content/contact";
+import { TrackedLink } from "@/components/analytics/tracked-link";
+import { buildOpenGraph, buildTwitter } from "@/lib/seo";
 import { MonoMeta, SectionShell } from "@openzync/design-system";
+
+const contactDescription =
+  "Get in touch with the OpenZync maintainers — project questions, support, contributions, and sponsorship.";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description:
-    "Get in touch with the OpenZync maintainers — project questions, support, contributions, and sponsorship.",
+  description: contactDescription,
   alternates: { canonical: "/contact" },
+  openGraph: buildOpenGraph({
+    title: "Contact",
+    description: contactDescription,
+    path: "/contact",
+  }),
+  twitter: buildTwitter({ title: "Contact", description: contactDescription }),
 };
 
 const nextSteps = [
@@ -71,10 +81,11 @@ export default function ContactPage() {
                   const external = channel.external ?? false;
                   return (
                     <li key={channel.label}>
-                      <a
+                      <TrackedLink
                         href={channel.href}
                         target={external ? "_blank" : undefined}
                         rel={external ? "noopener noreferrer" : undefined}
+                        docPath={channel.href.includes("docs.openzync.tech") ? channel.href : undefined}
                         className="flex items-start gap-4 py-5 transition-colors hover:bg-panel-raised"
                       >
                         <Icon size={16} className="mt-0.5 shrink-0 text-signal-dim" />
@@ -85,7 +96,7 @@ export default function ContactPage() {
                           </p>
                           <p className="mt-1 text-sm text-muted">{channel.description}</p>
                         </div>
-                      </a>
+                      </TrackedLink>
                     </li>
                   );
                 })}

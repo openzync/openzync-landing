@@ -30,7 +30,7 @@ export const events: EventItem[] = [
     date: "April 16, 2026",
     description:
       "A global online event featuring talks from the agent memory community. Over 40 sessions covering graph backends, LLM integration, and production patterns.",
-    href: "https://openzync.tech/events/wamd-2026",
+    href: "https://github.com/openzync/openzync-core/discussions",
   },
 ];
 

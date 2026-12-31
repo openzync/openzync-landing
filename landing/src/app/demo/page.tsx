@@ -2,13 +2,18 @@ import type { Metadata } from "next";
 import { Breadcrumbs, buildBreadcrumbSegments } from "@/components/landing/breadcrumbs";
 import { CtaSection } from "@/components/landing/cta-section";
 import { DemoPlayer } from "@/components/landing/demo-player";
+import { buildOpenGraph, buildTwitter } from "@/lib/seo";
 import { MonoMeta } from "@openzync/design-system";
+
+const demoDescription =
+  "Watch OpenZync demo films — feature films across ingestion, enrichment, extraction, graph memory, and retrieval.";
 
 export const metadata: Metadata = {
   title: "Demo",
-  description:
-    "Watch OpenZync demo films — feature films across ingestion, enrichment, extraction, graph memory, and retrieval.",
+  description: demoDescription,
   alternates: { canonical: "/demo" },
+  openGraph: buildOpenGraph({ title: "Demo", description: demoDescription, path: "/demo" }),
+  twitter: buildTwitter({ title: "Demo", description: demoDescription }),
 };
 
 const PAGE_DATELINE = "WATCH — DEMO FILMS";

@@ -26,8 +26,8 @@
   <text x="695" y="313" fill="#F2F2F2" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="700">46.4%</text>
 
   <!-- legend -->
-  <rect x="330" y="452" width="14" height="14" rx="3" fill="#4A7FC7"/>
-  <text x="352" y="464" fill="#8A99AB" font-family="Inter, system-ui, sans-serif" font-size="12">keyword check: every ground-truth word >2 chars in top-k</text>
+  <rect x="330" y="404" width="14" height="14" rx="3" fill="#4A7FC7"/>
+  <text x="352" y="416" fill="#8A99AB" font-family="Inter, system-ui, sans-serif" font-size="12">keyword check: every ground-truth word >2 chars in top-k</text>
 
   <!-- bottom captions -->
   <text x="600" y="470" fill="#8A99AB" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" font-style="italic">R@10 46.4% vs accuracy 94.9% — the judge grades assembled context semantically;</text>

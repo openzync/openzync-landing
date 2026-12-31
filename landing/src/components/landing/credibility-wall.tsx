@@ -32,7 +32,7 @@ const DEPLOYMENT_FACTS = [
   },
   {
     meta: "control",
-    title: "Self-host or cloud",
+    title: "Self-hosted only",
     body: "Run it inside your VPC. The graph, the vectors, and the audit trail stay yours.",
   },
 ];
@@ -49,7 +49,7 @@ export function CredibilityWall() {
         title="Runs on the stack you already operate"
         lede="PostgreSQL, FalkorDB, or SurrealDB for the graph. Redis for caching. Prometheus for metrics. Nothing exotic to buy."
       />
-      <LogoWall items={STACK_ITEMS} speed={36} className="mt-12" />
+      <LogoWall items={STACK_ITEMS} className="mt-12" />
       <DataGrid cols={3} className="mt-12">
         {DEPLOYMENT_FACTS.map((fact) => (
           <DataGrid.Cell key={fact.title}>

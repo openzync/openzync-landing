@@ -1,12 +1,11 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import type { ComponentType } from "react";
 import { GitFork, Mail } from "lucide-react";
 import { XLogoIcon, LinkedInIcon } from "./brand-icons";
 import { siteConfig, footerLinks, footerSocialLinks } from "@/content/site-config";
-import { trackSocialClick } from "@/lib/analytics/events";
+import { trackDocClick, trackSocialClick } from "@/lib/analytics/events";
 
 type SocialIcon = ComponentType<{ size?: number; className?: string }>;
 
@@ -31,6 +30,9 @@ const columnHeaderClassName =
   "mb-3 font-mono text-[0.68rem] font-semibold uppercase tracking-[0.06em] text-dim";
 
 function FooterLink({ href, label }: { href: string; label: string }) {
+  const onClick = () => {
+    if (href.includes("docs.openzync.tech")) trackDocClick(href);
+  };
   if (href.startsWith("http")) {
     return (
       <a
@@ -38,13 +40,14 @@ function FooterLink({ href, label }: { href: string; label: string }) {
         target="_blank"
         rel="noopener noreferrer"
         className={linkClassName}
+        onClick={onClick}
       >
         {label}
       </a>
     );
   }
   return (
-    <Link href={href} className={linkClassName}>
+    <Link href={href} className={linkClassName} onClick={onClick}>
       {label}
     </Link>
   );
@@ -137,7 +140,8 @@ export function Footer() {
                 rel="noopener noreferrer"
                 className="block w-fit shrink-0"
               >
-                <Image
+                {/* eslint-disable-next-line @next/next/no-img-element -- next/image injects style="color:transparent", which a hash-only CSP cannot allow */}
+                <img
                   src="/images/circlesaas-badge-dark.svg"
                   alt="Featured on CircleSaaS"
                   width={180}
@@ -151,7 +155,8 @@ export function Footer() {
                 rel="noopener noreferrer"
                 className="block w-fit shrink-0"
               >
-                <Image
+                {/* eslint-disable-next-line @next/next/no-img-element -- next/image injects style="color:transparent", which a hash-only CSP cannot allow */}
+                <img
                   src="/images/launchnests-badge-dark.svg"
                   alt="Featured on LaunchNests"
                   width={216}
@@ -166,7 +171,8 @@ export function Footer() {
               rel="noopener noreferrer"
               className="block w-fit shrink-0"
             >
-              <Image
+              {/* eslint-disable-next-line @next/next/no-img-element -- next/image injects style="color:transparent", which a hash-only CSP cannot allow */}
+              <img
                 src="/images/opensourcealternative-badge.svg"
                 alt="Listed on Open Source Alternative"
                 width={219}
@@ -196,7 +202,7 @@ export function Footer() {
         <div className="grid grid-cols-2 gap-8 py-10 md:grid-cols-5">
           {footerColumns.map((col) => (
             <div key={col.key}>
-              <h4 className={columnHeaderClassName}>{col.label}</h4>
+              <h2 className={columnHeaderClassName}>{col.label}</h2>
               <ul className="divide-y divide-line">
                 {col.links.map((link) => (
                   <li key={link.label}>

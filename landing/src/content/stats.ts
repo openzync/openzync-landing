@@ -2,6 +2,8 @@
 // OpenZync Landing — Statistics Data
 // ═══════════════════════════════════════════════════════════════════════════════
 
+import { latestRelease } from "./releases";
+
 export interface StatItem {
   value: string;
   label: string;
@@ -27,9 +29,9 @@ export const statsData: StatItem[] = [
     link: { label: "Contribute", href: "https://github.com/openzync/openzync-core" },
   },
   {
-    value: "0.1",
+    value: latestRelease.version,
     label: "Latest Release",
-    description: "Beta — download from GitHub",
+    description: "Download from GitHub",
     link: { label: "Releases", href: "https://github.com/openzync/openzync-core/releases" },
   },
 ];

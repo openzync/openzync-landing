@@ -5,30 +5,36 @@ import { Breadcrumbs, buildBreadcrumbSegments } from "@/components/landing/bread
 import { caseStudies } from "@/content/case-studies";
 import { audienceTabs } from "@/content/audience-tabs";
 import { CtaSection } from "@/components/landing/cta-section";
+import { buildOpenGraph, buildTwitter } from "@/lib/seo";
 import {
   DataGrid,
   MonoMeta,
   SectionHeader,
   SectionShell,
-  TrustList,
-  type TrustListItem,
 } from "@openzync/design-system";
 
+const title = "Use Cases";
+const description =
+  "Reference architectures and hypothetical scenarios for persistent, graph-based memory with OpenZync.";
+
 export const metadata: Metadata = {
-  title: "Use Cases",
-  description: "Real-world applications of OpenZync's persistent agent memory infrastructure.",
+  title,
+  description,
   alternates: { canonical: "/use-cases" },
+  openGraph: buildOpenGraph({ title, description, path: "/use-cases" }),
+  twitter: buildTwitter({ title, description }),
 };
 
-/** The three seats that show up in the use cases below, as routed rows. */
-const AUDIENCE_ROUTES: TrustListItem[] = audienceTabs.map((audience) => ({
+/** The three seats that show up in the use cases below, routed to their first link. */
+const AUDIENCE_ROUTES = audienceTabs.map((audience) => ({
   label: audience.label,
   detail: audience.heading,
+  href: audience.links.find((l) => l.href.startsWith("/"))?.href ?? audience.links[0].href,
 }));
 
 /**
- * Use cases index — every case study as an instrument cell with mono category
- * meta, plus a routing rail for the three seats that read them.
+ * Use cases index — every reference architecture as an instrument cell with
+ * mono category meta, plus a routing rail for the three seats that read them.
  */
 export default function UseCasesPage() {
   const segments = buildBreadcrumbSegments("/use-cases");
@@ -45,8 +51,10 @@ export default function UseCasesPage() {
             Use Cases
           </h1>
           <p className="mt-6 max-w-2xl text-lg text-muted">
-            Seven production scenarios where persistent, graph-based memory
-            changes what an agent can do — across sessions, tools, and teams.
+            {caseStudies.length} reference architectures showing how persistent,
+            graph-based memory changes what an agent can do — across sessions,
+            tools, and teams. These are hypothetical scenarios, not customer
+            case studies.
           </p>
         </div>
       </section>
@@ -55,10 +63,10 @@ export default function UseCasesPage() {
         <SectionHeader
           index="SCENARIOS"
           title="What teams build on persistent memory."
-          lede="Each entry: the problem, the architecture, and what the team actually shipped."
+          lede="Each entry: the problem, a reference architecture, and the durable outcome it is designed for."
         />
         {caseStudies.length === 0 ? (
-          <p className="mt-12 py-16 text-center text-muted">No case studies yet.</p>
+          <p className="mt-12 py-16 text-center text-muted">No reference architectures yet.</p>
         ) : (
           <DataGrid cols={2} className="mt-12">
             {caseStudies.map((cs) => (
@@ -83,7 +91,24 @@ export default function UseCasesPage() {
           title="Start from your seat."
           lede="Three entry points into the same memory layer."
         />
-        <TrustList items={AUDIENCE_ROUTES} className="mt-10" />
+        <ul className="mt-10 divide-y divide-line border-y border-line">
+          {AUDIENCE_ROUTES.map((audience) => (
+            <li key={audience.label}>
+              <Link
+                href={audience.href}
+                className="flex flex-col gap-1 py-4 transition-colors hover:bg-panel-raised sm:flex-row sm:items-baseline sm:gap-8 sm:px-2"
+              >
+                <span className="w-full shrink-0 font-mono text-sm text-text sm:w-48">
+                  {audience.label}
+                </span>
+                <span className="flex-1 text-muted">{audience.detail}</span>
+                <span className="whitespace-nowrap font-mono text-sm text-signal-dim">
+                  Explore <span aria-hidden="true">→</span>
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
         <Link
           href="/features"
           className="mt-8 inline-flex items-center gap-1.5 font-mono text-sm text-signal transition-colors hover:text-signal-dim"

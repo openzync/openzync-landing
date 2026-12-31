@@ -2,13 +2,14 @@
 // OpenZync Landing — Site Configuration
 // ═══════════════════════════════════════════════════════════════════════════════
 
+import { latestRelease } from "./releases";
+
 export const siteConfig = {
   name: "OpenZync",
   tagline: "Graph-Based Memory Infrastructure for AI Agents",
   description:
     "OpenZync is open-source memory infrastructure for AI agents — a temporal knowledge graph with MCP server and sub-50ms retrieval for production workloads.",
   url: "https://openzync.tech",
-  ogImage: "/images/og-default.svg",
   links: {
     github: "https://github.com/openzync/openzync-core",
     twitter: "https://twitter.com/openzync",
@@ -32,7 +33,7 @@ export const navItems: NavItem[] = [
     children: [
       { label: "What is OpenZync?", href: "/about", description: "Overview and mission" },
       { label: "Features", href: "/features", description: "Everything OpenZync offers" },
-      { label: "Use Cases", href: "/use-cases", description: "Real-world applications" },
+      { label: "Use Cases", href: "/use-cases", description: "Reference architectures" },
       { label: "FAQ", href: "/faq", description: "Common questions" },
     ],
   },
@@ -58,7 +59,7 @@ export const navItems: NavItem[] = [
       { label: "Releases", href: "https://github.com/openzync/openzync-core/releases", description: "GitHub releases" },
     ],
     highlights: [
-      { label: "Latest Release v1.0.0", href: "https://github.com/openzync/openzync-core/releases/tag/v1.0.0" },
+      { label: `Latest Release v${latestRelease.version}`, href: `https://github.com/openzync/openzync-core/releases/tag/v${latestRelease.version}` },
     ],
   },
   {

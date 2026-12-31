@@ -4,13 +4,18 @@ import { ArrowRight, ExternalLink } from "lucide-react";
 import { Breadcrumbs, buildBreadcrumbSegments } from "@/components/landing/breadcrumbs";
 import { events, type EventItem } from "@/content/events";
 import { CtaSection } from "@/components/landing/cta-section";
+import { buildOpenGraph, buildTwitter } from "@/lib/seo";
 import { MonoMeta, SectionShell } from "@openzync/design-system";
+
+const eventsDescription =
+  "Archive of OpenZync community events — past conferences, sprints, and online gatherings.";
 
 export const metadata: Metadata = {
   title: "Events",
-  description:
-    "Join the OpenZync community at events around the world — conferences, sprints, online meetups, and more.",
+  description: eventsDescription,
   alternates: { canonical: "/events" },
+  openGraph: buildOpenGraph({ title: "Events", description: eventsDescription, path: "/events" }),
+  twitter: buildTwitter({ title: "Events", description: eventsDescription }),
 };
 
 /** Parse event start date, handling range format "Month Day–Day, Year" and single date. */
@@ -114,8 +119,8 @@ export default function EventsPage() {
             Community events
           </h1>
           <p className="mt-6 max-w-2xl text-lg text-muted">
-            Meet the OpenZync community at events around the world. From
-            conferences to online sprints — there&rsquo;s a place for everyone.
+            A record of OpenZync community events — sprints, conferences, and
+            online gatherings. Past events stay listed below.
           </p>
         </div>
       </section>

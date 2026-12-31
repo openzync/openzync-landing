@@ -3,7 +3,7 @@ import { caseStudies } from "@/content/case-studies";
 import { siteConfig } from "@/content/site-config";
 import { loadOgFonts } from "@/lib/og-fonts";
 
-export const alt = "OpenZync Use Case";
+export const alt = "OpenZync Reference Architecture";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -72,7 +72,7 @@ export default async function Image({ params }: Props) {
                 fontFamily: "IBM Plex Mono",
               }}
             >
-              {study.category} — use case
+              {study.category} — reference architecture
             </span>
           )}
           <h1
@@ -86,7 +86,7 @@ export default async function Image({ params }: Props) {
               fontFamily: "Fraunces",
             }}
           >
-            {study?.title ?? "Use Case"}
+            {study?.title ?? "Reference Architecture"}
           </h1>
           <p
             style={{

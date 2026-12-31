@@ -3,6 +3,7 @@ import { siteConfig } from "@/content/site-config";
 import { getAllBlogPosts } from "@/lib/blog";
 import { getAllChangelogEntries } from "@/lib/changelog";
 import { caseStudies } from "@/content/case-studies";
+import { latestRelease } from "@/content/releases";
 
 /**
  * Dynamic sitemap generation.
@@ -10,22 +11,25 @@ import { caseStudies } from "@/content/case-studies";
  */
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = siteConfig.url;
+  // Static pages and reference architectures have no per-entry date; the
+  // latest release is the last site-wide content change.
+  const siteUpdated = new Date(latestRelease.date);
 
   // Static routes with their change frequency and priority
   const staticRoutes: MetadataRoute.Sitemap = [
-    { url: baseUrl, changeFrequency: "weekly", priority: 1.0 },
-    { url: `${baseUrl}/features`, changeFrequency: "monthly", priority: 0.9 },
-    { url: `${baseUrl}/demo`, changeFrequency: "monthly", priority: 0.7 },
-    { url: `${baseUrl}/about`, changeFrequency: "monthly", priority: 0.9 },
-    { url: `${baseUrl}/security`, changeFrequency: "monthly", priority: 0.7 },
-    { url: `${baseUrl}/blog`, changeFrequency: "weekly", priority: 0.8 },
-    { url: `${baseUrl}/changelog`, changeFrequency: "weekly", priority: 0.6 },
-    { url: `${baseUrl}/use-cases`, changeFrequency: "monthly", priority: 0.8 },
-    { url: `${baseUrl}/faq`, changeFrequency: "monthly", priority: 0.6 },
-    { url: `${baseUrl}/events`, changeFrequency: "monthly", priority: 0.6 },
-    { url: `${baseUrl}/contact`, changeFrequency: "monthly", priority: 0.6 },
-    { url: `${baseUrl}/privacy`, changeFrequency: "monthly", priority: 0.3 },
-    { url: `${baseUrl}/terms`, changeFrequency: "monthly", priority: 0.3 },
+    { url: baseUrl, changeFrequency: "weekly", priority: 1.0, lastModified: siteUpdated },
+    { url: `${baseUrl}/features`, changeFrequency: "monthly", priority: 0.9, lastModified: siteUpdated },
+    { url: `${baseUrl}/demo`, changeFrequency: "monthly", priority: 0.7, lastModified: siteUpdated },
+    { url: `${baseUrl}/about`, changeFrequency: "monthly", priority: 0.9, lastModified: siteUpdated },
+    { url: `${baseUrl}/security`, changeFrequency: "monthly", priority: 0.7, lastModified: siteUpdated },
+    { url: `${baseUrl}/blog`, changeFrequency: "weekly", priority: 0.8, lastModified: siteUpdated },
+    { url: `${baseUrl}/changelog`, changeFrequency: "weekly", priority: 0.6, lastModified: siteUpdated },
+    { url: `${baseUrl}/use-cases`, changeFrequency: "monthly", priority: 0.8, lastModified: siteUpdated },
+    { url: `${baseUrl}/faq`, changeFrequency: "monthly", priority: 0.6, lastModified: siteUpdated },
+    { url: `${baseUrl}/events`, changeFrequency: "monthly", priority: 0.6, lastModified: siteUpdated },
+    { url: `${baseUrl}/contact`, changeFrequency: "monthly", priority: 0.6, lastModified: siteUpdated },
+    { url: `${baseUrl}/privacy`, changeFrequency: "monthly", priority: 0.3, lastModified: siteUpdated },
+    { url: `${baseUrl}/terms`, changeFrequency: "monthly", priority: 0.3, lastModified: siteUpdated },
   ];
 
   // Blog posts
@@ -49,6 +53,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     url: `${baseUrl}/use-cases/${cs.slug}`,
     changeFrequency: "monthly" as const,
     priority: 0.7,
+    lastModified: siteUpdated,
   }));
 
   return [...staticRoutes, ...blogPosts, ...changelogEntries, ...useCaseEntries];

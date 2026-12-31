@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ChevronDown } from "lucide-react";
 import { cn } from "@openzync/design-system";
 import type { NavItem } from "@/content/site-config";
+import { trackCtaClick, trackDocClick } from "@/lib/analytics/events";
 
 interface MegaMenuProps {
   items: NavItem[];
@@ -168,6 +169,10 @@ export function MegaMenu({ items }: MegaMenuProps) {
                       <Link
                         key={child.label}
                         href={child.href}
+                        onClick={() => {
+                          trackCtaClick("mega_menu_link", `mega-menu:${item.label}`);
+                          if (child.href.includes("docs.openzync.tech")) trackDocClick(child.href);
+                        }}
                         className="group flex items-start justify-between gap-3 px-4 py-3 transition-colors hover:bg-surface-800"
                         // Allow Tab within the dropdown, focus first child on ArrowDown
                         tabIndex={0}
@@ -199,6 +204,10 @@ export function MegaMenu({ items }: MegaMenuProps) {
                         <Link
                           key={h.label}
                           href={h.href}
+                          onClick={() => {
+                            trackCtaClick("mega_menu_highlight", `mega-menu:${item.label}`);
+                            if (h.href.includes("docs.openzync.tech")) trackDocClick(h.href);
+                          }}
                           className="group flex items-center gap-2.5 px-4 py-2.5 transition-colors hover:bg-surface-800"
                         >
                           <span
