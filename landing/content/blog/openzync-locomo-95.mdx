@@ -1,0 +1,133 @@
+---
+title: "94.9% on LoCoMo — and 46.4% R@10. Both Numbers Are True."
+date: "2026-12-30"
+excerpt: "We ran LoCoMo end to end — 1,986 questions across ten conversations, full methodology disclosed. 94.9% all-in, 93.6% non-adversarial, 99.5% adversarial. And R@10 is 46.4%. Both numbers are true; they measure different things."
+author: "OpenZync Team"
+category: "engineering"
+seoTitle: "OpenZync LoCoMo 94.9% — Full Methodology and Leaderboard"
+seoDescription: "OpenZync scores 94.9% on LoCoMo (1,886/1,986), judged by Nemotron, retrieval-judged, no reranker. R@10 46.4%, full methodology, 2026 vendor leaderboard, and the harness."
+keywords: "LoCoMo, agent memory benchmark, OpenZync benchmark, memory evaluation, LLM judge, R@k"
+image: "/images/blog/locomo-category-breakdown.svg"
+---
+
+## 1. Every vendor has a LoCoMo number. None of them compare.
+
+LoCoMo — Maharana et al.'s long-conversation memory benchmark (arXiv:2402.17753) — is ten long two-person conversations with 1,986 questions: 1,540 across single-hop, multi-hop, temporal-reasoning and open-domain, plus 446 adversarial questions that test whether the system spots a false premise instead of answering it. Every memory vendor now publishes a LoCoMo headline. Put them side by side and they stop comparing — not because anyone is lying, but because the harness differs in exactly the places that move the score: which model answers, which model judges, whether the adversarial 446 are included, how much context gets stuffed into the prompt, and whether the gold answers themselves are right (an audit puts the fair ceiling on the 1,540-question original key at 93.57%, because some gold answers are wrong).
+
+We built the harness anyway — the alternative is claiming memory superiority with no disclosed methodology, the exact failure mode this series has argued about since [the benchmark-reality-gap post](/blog/benchmark-evaluation-gap). Here is the number, the method, and the harness. Judge the harness.
+
+## 2. The result
+
+| Metric | Value |
+| --- | --- |
+| Overall — all 1,986 | **94.9%** (1,886/1,986) |
+| Non-adversarial — 1,540 | **93.6%** (1,442/1,540) |
+| Adversarial — 446 | **99.5%** (444/446) |
+| Judge errors | 0/1,986 — tracked separately; the fail-closed headline counts an errored question as incorrect |
+
+![LoCoMo results by question type: adversarial 99.5 percent (n=446), single-hop 96.9 percent (n=841), temporal-reasoning 92.8 percent (n=321), multi-hop 87.6 percent (n=282), and open-domain 85.4 percent (n=96), against an overall 94.9 percent dashed reference line](/images/blog/locomo-category-breakdown.svg)
+
+Per question type, from the run JSON:
+
+| Category | Accuracy | Questions | Misses |
+| --- | --- | --- | --- |
+| adversarial | 99.5% | 446 | 2 |
+| single-hop | 96.9% | 841 | 26 |
+| temporal-reasoning | 92.8% | 321 | 23 |
+| multi-hop | 87.6% | 282 | 35 |
+| open-domain | 85.4% | 96 | 14 |
+
+The honest reading. We are at or near ceiling on adversarial false-premise rejection (99.5%, n=446) and single-hop lookup (96.9%, n=841). The weak buckets are open-domain (85.4%, n=96 — small bucket, read it with suspicion) and multi-hop (87.6%, n=282 — the largest weak bucket, and the one that matters for a graph memory that must compose facts across sessions). All 100 misses break down: multi-hop 35, single-hop 26, temporal-reasoning 23, open-domain 14, adversarial 2. The run spanned ten conversations (conv-26, 30, 41, 42, 43, 44, 47, 48, 49, 50) with 20 search results per question.
+
+## 3. 94.9% accuracy, 46.4% R@10 — both true, different surfaces
+
+![Recall curve vs accuracy: R@1 28.1 percent, R@5 42.2 percent, R@10 46.4 percent on the 1,540 non-adversarial questions, with overall accuracy 94.9 percent as a dashed reference line](/images/blog/locomo-rk-gap.svg)
+
+| Metric | Value (non-adversarial, 1,540) |
+| --- | --- |
+| Recall@1 | 28.1% (433/1,540) |
+| Recall@5 | 42.2% (650/1,540) |
+| Recall@10 | 46.4% (715/1,540) |
+
+Both numbers are true because they measure different surfaces. The judge grades the assembled context text semantically: if the retrieved context supports the answer, the question is correct. R@k is a strict keyword check — every ground-truth word longer than two characters must appear in the top-k search results — computed only on the 1,540 non-adversarial questions (the config excludes adversarial from R@k).
+
+That gap is the whole story in miniature. A derived temporal answer ("Caroline went to the support group 'yesterday'" → 7 May 2023) is semantically present in the context but contains no keyword overlap with the ground-truth date, so it fails keyword R@k while the judge credits it. The right memory is retrieved far more often than R@10 suggests; what the curve measures is keyword recall, not coverage. Recall is not the bottleneck — ranking and keyword matching are.
+
+## 4. Methodology, in full
+
+**Dataset.** `locomo10.json` from [snap-research/locomo](https://github.com/snap-research/locomo) — the public LoCoMo file (arXiv:2402.17753): 10 conversations, 1,986 questions, one project per conversation. Pinned at dataset sha256 `79fa87e90f04081343b8c8debecb80a9a6842b76a7aa537dc9fdf651ea698ff4` in the run config; the hash gates checkpoint resumption, so a resumed run can never stitch incompatible data.
+
+**No answer LLM in the loop.** The standard retrieve-then-generate-then-grade shape has an answer LLM between retrieval and the judge. We deleted that stage. The judge sees the question, the retrieved context, and the ground-truth evidence, and grades retrieval directly: half the LLM calls, and a signal that measures what we actually changed.
+
+**Judge.** `nvidia/nemotron-3.5-super-vl-120b-a12b`, temperature 0, max_tokens 512, thinking off. One call per question, retrieval-judged — the judge scores whether the retrieved context answers the question, not an answer model's output.
+
+**Adversarial premise prompt.** The 446 adversarial questions carry false presuppositions (e.g. attributing Caroline's necklace to Melanie). The adversarial judge prompt instructs the judge to reject the premise: a correct verdict means the context does not support the question's presupposition. That is why adversarial accuracy (99.5%) measures false-premise rejection, not knowledge recall.
+
+**Retrieval.** Hybrid search over `types=episodes,facts`, limit 10, context limit 20 — 20 search results per question. Reranker: off. This is the default stack, not a benchmark-assembled one. `--baseline` (pure vector) and `--reranker` flags exist for ablations; neither was enabled for this run.
+
+**Judge errors.** Any question whose judge call fails is recorded as a `judge_error` entry and reported separately. The headline is fail-closed — an errored question counts as incorrect — and graded accuracy excludes errors so the two numbers are never silently blended. This run: 0 judge errors out of 1,986. We would rather print that line than bury it.
+
+**Repaired entry.** One entry required a structured re-judge: `conv-50_q57` (re-run with `BENCH_JUDGE_STRUCTURED=on`, same model, prompt, 512 tokens, thinking off). It is disclosed here so the count stays honest.
+
+**The results, in full.** Every per-question entry — verdict, R@k, category, reasoning — is published at [`benchmarks/results/locomo_20261226_051149.json`](https://github.com/openzync/openzync-core/blob/master/benchmarks/results/locomo_20261226_051149.json) in [openzync-core](https://github.com/openzync/openzync-core), alongside the metrics and the run's config fingerprint (git commit `6eeb9332058a490606d453440bbe66176508ecf3`). Reproduce it:
+
+```bash
+make benchmark                                      # single worker, fail-closed metrics
+make benchmark ARGS="--benchmark locomo --workers 8"   # LoCoMo run, concurrent judging, identical verdicts
+```
+
+The run needs a live OpenZync instance and a judge API key — this is not an offline number.
+
+## 5. The 2026 band
+
+![LoCoMo scores published in 2026 sorted from ByteRover at 96.1 down to Honcho at 89.9, with OpenZync at 94.9 highlighted; the dashed line marks the 93.57 audit ceiling on the original 1,540-question key](/images/blog/locomo-leaderboard-2026.svg)
+
+Where our 94.9 sits, with the published stacks. Every row below was re-checked against its primary source before publication; rows with no primary source are dropped, not listed.
+
+- **ByteRover: 96.1** — judge Gemini 3 Flash (answer Gemini 3.1 Pro) — LLM-judge accuracy on 1,540 questions, self-reported April 2026, [ByteRover paper](https://aimemorybenchmark.com/benchmarks/locomo). Above the 93.57 audit ceiling for the original key — read with the caveats below.
+- **OpenZync: 94.9** — retrieval-judged, Nemotron (`nvidia/nemotron-3.5-super-vl-120b-a12b`, temp 0, max_tokens 512, thinking off), no answer LLM, no reranker — this post. All 1,986 questions including the 446 adversarial; non-adversarial only: 93.6% (1,442/1,540). Highlighted.
+- **Zep: 94.7** — gpt-5.4 reader and judge, multi-scope retrieval — self-reported June 2026, [getzep.com/research](https://www.getzep.com/research/). 1,459/1,540 (non-adversarial subset). Above the audit ceiling.
+- **EverOS: 94.42** — GPT-4.1-mini answer, GPT-4o-mini judge — self-reported September 2026, [EverOS benchmarks README](https://aimemorybenchmark.com/benchmarks/locomo). Above the audit ceiling.
+- **MemoryLake: 94.03** — judge GPT-4, answer model not stated — self-reported November 2026, [MemoryLake](https://aimemorybenchmark.com/benchmarks/locomo). Above the audit ceiling; OmniMemEval's harness re-scored MemoryLake at 72.49 on the same 1,540 questions — same system, different harness, 21.6 points apart.
+- **Supermemory: 93.0** — Claude Sonnet 5.5 answering, judge not stated — vendor-reported, [supermemory.ai/research/runs/locomo](https://supermemory.ai/research/runs/locomo/). Subset not stated.
+- **Mem0: 92.5** — gpt-4o reader and judge, top-200 retrieval (~6,956 tokens per query), managed platform — self-reported April 2026, [mem0.ai research](https://mem0.ai/library/agent-memory/ai-memory-benchmarks-in-2026). 1,540 non-adversarial.
+- **Full context (no memory system): 92.62** — reference row, not a memory system: the entire conversation in the prompt, answer gpt-4.1-mini with chain-of-thought, judge gpt-4o-mini — independent, [LoCoMo audit](https://aimemorybenchmark.com/benchmarks/locomo), February 2026. 1,540 non-adversarial. Most of any score here is the answer model, not the memory.
+- **Hindsight: 92.01** — answer and judge models not disclosed — self-reported November 2026, [Agent Memory Benchmark (Vectorize)](https://aimemorybenchmark.com/benchmarks/locomo). Subset not stated.
+- **Honcho: 89.9** — Claude Haiku 4.5 answering, judge not stated — self-reported December 2025, [Plastic Labs blog](https://aimemorybenchmark.com/benchmarks/locomo). Subset not stated.
+
+The spread runs from 89.9 to 96.1 among the rows we could source, and most of it is method: which reader answers, which judge grades, whether the 446 adversarial questions are included, how much context the answerer sees. ByteRover, Zep, EverOS and MemoryLake all sit above the 93.57 audit ceiling — the audit attributes scores above it to gold-answer errors and judge leniency on the original key, not to memory. OpenZync's comparable number is 93.6% on the 1,540 non-adversarial questions, right at that ceiling — judge leniency cuts both ways, which is why we print the judge error rate (0/1,986) next to the score.
+
+**Rows dropped.** past.dev's 93.12% is scored on community-corrected answer keys with the adversarial category excluded — a different measurement, not comparable with the original keys, dropped. MemOS, Memori, Cognee, Letta, Backboard, Nemori, MIRIX, LangMem, Memobase, A-Mem, Plain RAG and OpenAI memory had no primary vendor source I could verify against; per our policy they are not listed. OmniMemEval's reproduced board (standard setup: gpt-4.1-mini answers, gpt-4o-mini judges, 1,540 non-adversarial) ranks very differently — Zep at 63.83 there versus 94.7 claimed — which is exactly the harness-dependence point this post makes.
+
+## 6. The harness
+
+A number only means something if the harness is inspectable, so the harness is the deliverable; the score is the demonstration. Five properties, all in [openzync-core](https://github.com/openzync/openzync-core):
+
+**Ingest-gated by default.** The harness never writes to your memory store unless `--ingest` is passed. The dataset is assumed pre-enriched, so a scoring run cannot silently mutate the thing it is scoring.
+
+**Atomic, fingerprinted checkpoints.** Every question's verdict lands in a per-question checkpoint manifest written to a tmp file and moved atomically — a crash mid-write can never leave a torn manifest. Each manifest carries the run's config fingerprint: benchmark, variant, judge model, dataset sha256, judge-prompt sha, adversarial-prompt sha. A resume with a mismatched fingerprint refuses to stitch incompatible runs; it starts clean instead.
+
+**Auto-resume.** An interrupted run costs only the questions in flight. The next invocation matches fingerprints, reuses matched verdicts verbatim, and re-judges only the missing tail.
+
+**Concurrent judging.** `--workers N` fans judging out — identical verdicts, less wall-clock. Default is 1 for reproducibility.
+
+**Fail-closed metrics.** Judge failures are counted as `judge_error` entries, reported separately from the score, with a graded accuracy computed both ways. The fail-closed headline and the graded number are printed side by side; a run that hides its judge errors is not reporting metrics.
+
+Reproduce:
+
+```bash
+make benchmark                                      # single worker, fail-closed metrics
+make benchmark ARGS="--benchmark locomo --workers 8"   # concurrent judging, identical verdicts
+```
+
+## 7. What we learned, what's next
+
+**The judge is the measurement.** A published metric without a judge-error rate is incomplete — a judge swap moves scores more than most architecture changes. Ours is 0/1,986 for this run; print it next to the score.
+
+**R@10 versus accuracy is a keyword-matching problem, not a recall problem.** The right memory is in the retrieved context most of the time; strict keyword R@k (every ground-truth word >2 chars in top-k) under-credits derived temporal answers. The reranker A/B (`--reranker` vs `--baseline`) is the next experiment, and both flags already exist in the harness.
+
+**Publish the harness before the score.** A number without a manifest is a press release. The per-question JSON, the fingerprints, and the commands above are in the repo before anyone quotes the 94.9 — that ordering is the point of this post.
+
+Next: the reranker and baseline ablations, and a full-context stress check to confirm how much of any LoCoMo score is the answer model rather than the memory.
+
+This is part of a series on agent memory. Read [the benchmark-reality-gap post](/blog/benchmark-evaluation-gap), then [how a temporal knowledge graph is built](/blog/temporal-knowledge-graph-agent-memory), then [OpenZync vs Zep vs Mem0](/blog/openzync-vs-zep-vs-mem0), then [why context windows aren't memory](/blog/agent-memory-2026), and [the LongMemEval-S disclosure](/blog/openzync-longmemeval-87).

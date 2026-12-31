@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" role="img" aria-label="Recall curve vs accuracy on LoCoMo: R@1 28.1 percent, R@5 42.2 percent, R@10 46.4 percent on the 1,540 non-adversarial questions, with overall accuracy 94.9 percent as a dashed reference line">
+  <rect width="1200" height="500" fill="#0D1117" rx="16"/>
+
+  <!-- caption -->
+  <text x="48" y="46" fill="#D0D7E0" font-family="Inter, system-ui, sans-serif" font-size="17" font-weight="600">locomo — R@k curve vs accuracy</text>
+  <text x="48" y="68" fill="#8A99AB" font-family="Inter, system-ui, sans-serif" font-size="12">recall@k on search results (top-k of 20), non-adversarial questions only · accuracy is the judge grade on assembled context</text>
+
+  <!-- overall accuracy reference line at 94.9% (x0=330, 100% = 760px) -->
+  <line x1="1051" y1="86" x2="1051" y2="362" stroke="#7A9BC4" stroke-width="1.5" stroke-dasharray="6 5"/>
+  <text x="1051" y="80" fill="#7A9BC4" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" font-weight="600">overall accuracy 94.9%</text>
+
+  <!-- bars: x0=330, 100% = 760px -->
+  <!-- R@1 28.1% (433/1,540) -->
+  <text x="60" y="126" fill="#D0D7E0" font-family="Inter, system-ui, sans-serif" font-size="14">recall@1 <tspan fill="#8A99AB">(433/1,540)</tspan></text>
+  <rect x="330" y="106" width="214" height="34" rx="6" fill="#4A7FC7"/>
+  <text x="556" y="129" fill="#F2F2F2" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="700">28.1%</text>
+
+  <!-- R@5 42.2% (650/1,540) -->
+  <text x="60" y="218" fill="#D0D7E0" font-family="Inter, system-ui, sans-serif" font-size="14">recall@5 <tspan fill="#8A99AB">(650/1,540)</tspan></text>
+  <rect x="330" y="198" width="321" height="34" rx="6" fill="#4A7FC7"/>
+  <text x="663" y="221" fill="#F2F2F2" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="700">42.2%</text>
+
+  <!-- R@10 46.4% (715/1,540) -->
+  <text x="60" y="310" fill="#D0D7E0" font-family="Inter, system-ui, sans-serif" font-size="14">recall@10 <tspan fill="#8A99AB">(715/1,540)</tspan></text>
+  <rect x="330" y="290" width="353" height="34" rx="6" fill="#4A7FC7"/>
+  <text x="695" y="313" fill="#F2F2F2" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="700">46.4%</text>
+
+  <!-- legend -->
+  <rect x="330" y="452" width="14" height="14" rx="3" fill="#4A7FC7"/>
+  <text x="352" y="464" fill="#8A99AB" font-family="Inter, system-ui, sans-serif" font-size="12">keyword check: every ground-truth word >2 chars in top-k</text>
+
+  <!-- bottom captions -->
+  <text x="600" y="470" fill="#8A99AB" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" font-style="italic">R@10 46.4% vs accuracy 94.9% — the judge grades assembled context semantically;</text>
+  <text x="600" y="488" fill="#8A99AB" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" font-style="italic">derived temporal answers fail keyword R@k though semantically present — recall is not the bottleneck.</text>
+</svg>
